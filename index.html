@@ -335,7 +335,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     <ul class="rows rv">
       <li><span data-t="fHours">Horario</span><b data-t="fHoursV">10:00 – 21:00</b></li>
       <li><span data-t="fPhone">Teléfono</span><b><a href="tel:+34651161301">651 16 13 01</a></b></li>
-      <li><span data-t="fBarbers">Barberos</span><b>Nabil · Imad</b></li>
+      <li><span data-t="fBarbers">Barberos</span><b>Nabil · Imad · Imane</b></li>
       <li><span data-t="fAcc">Acceso</span><b data-t="fAccV">Entrada accesible en silla de ruedas</b></li>
       <li><span>Google</span><b data-t="fRate">4,9 de valoración</b></li>
     </ul>
@@ -497,7 +497,7 @@ const PHONE='34651161301',OPEN=10,CLOSE=21,STEP=30,DAYS=14;
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lang='es',st={svc:0,day:null,time:null,barber:'any'};
-const BARBERS=['any','Nabil','Imad'];const bName=b=>b==='any'?T[lang].any:b;
+const BARBERS=['any','Nabil','Imad','Imane'];const bName=b=>b==='any'?T[lang].any:b;
 let picked=null;try{const l=localStorage.getItem('aa-lang');if(l in T)picked=l}catch(e){}
 if(picked)lang=picked;else{const w=(navigator.languages||[navigator.language||'es']).map(x=>x.slice(0,2).toLowerCase()).map(x=>['ca','gl','eu'].includes(x)?'es':x);lang=w.find(x=>x in T)||'en'}
 const today=new Date();today.setHours(0,0,0,0);
