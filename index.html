@@ -170,20 +170,12 @@ section{position:relative}
 .flip .tx .n{font:500 16px var(--body);color:var(--mute);margin-top:auto;align-self:flex-end}
 .flip .pg:focus-visible{outline-offset:-6px}
 
-/* chair 3D */
-.chair{height:100svh;overflow:clip}
-.chair .in{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center}
-.chair canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.chair .copy{position:relative;z-index:2;padding-left:max(24px,(100vw - 1280px) / 2)}
-.beats{position:relative;height:3.4em;font-size:clamp(32px,3.6vw,54px)}
-.beats p{position:absolute;inset:0;font-family:var(--disp);font-weight:700;letter-spacing:-.03em;line-height:1.02;max-width:12ch}
-.beats p+p{opacity:0}
-.chair .lead{margin-top:28px}
-.chair .fallback{position:absolute;inset:0;display:none;place-items:center;color:var(--mute)}
-@media (max-width:860px){
-  .chair .in{grid-template-columns:1fr;align-items:start;padding-top:110px}
-  .chair canvas{top:30%;height:70%}
-}
+/* inside the shop */
+.inside .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:center}
+.inside h2{max-width:11ch}
+.inside .lead{color:var(--mute);font-size:clamp(17px,1.5vw,20px);max-width:36ch;margin-top:22px}
+.inside video{display:block;width:100%;max-width:520px;justify-self:end;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);background:#222}
+@media (max-width:860px){.inside .grid{grid-template-columns:1fr}.inside video{max-width:none;justify-self:stretch}}
 
 /*  */
 
@@ -337,13 +329,13 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="flip" id="book"></div>
 </section>
 
-<section class="chair" id="silla" aria-label="La silla">
-  <div class="in">
-    <canvas id="c3d" aria-hidden="true"></canvas>
-    <div class="copy">
-      <div class="beats" id="beats"><p data-t="b1">Siéntate.</p><p data-t="b2">Dinos cómo lo quieres.</p><p data-t="b3">Sal con el corte hecho.</p></div>
-      <p class="lead" data-t="chairLead">Tijera, máquina, navaja y toalla caliente, en una silla en el centro de Palma.</p>
+<section class="inside pad" id="local">
+  <div class="wrap grid">
+    <div class="rv">
+      <h2 data-t="inT">Así es por dentro</h2>
+      <p class="lead" data-t="inP">Sillones clásicos, espejos con luz y todo listo para tu corte, en el centro de Palma.</p>
     </div>
+    <video class="rv" src="img/local.mp4" poster="img/local.webp" muted loop playsinline preload="none" width="720" height="900" aria-hidden="true" tabindex="-1"></video>
   </div>
 </section>
 
@@ -384,7 +376,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       </div>
       <p class="sum" id="sum" aria-live="polite"></p>
       <p class="err" id="err" role="alert"></p>
-      <button class="send" type="submit" data-t="send">Preparar mensaje</button>
+      <button class="send" type="submit" data-t="send">Reservar por WhatsApp</button>
       <div class="done" id="done">
         <a class="wa" id="wa" href="#" target="_blank" rel="noopener" data-t="openWa">Abrir WhatsApp y enviar</a>
         <p><span data-t="doneNote">El mensaje no se envía hasta que pulses enviar en WhatsApp. Si no se abre, escríbenos al</span> 651 16 13 01.</p>
@@ -426,11 +418,11 @@ es:{skip:'Saltar al contenido',dark:'Modo oscuro',light:'Modo claro',nServices:'
  fHours:'Horario',fHoursV:'10:00 – 21:00',fPhone:'Teléfono',fAcc:'Acceso',fAccV:'Entrada accesible en silla de ruedas',fRate:'4,9 de valoración',
  hNote:'Horario según Google. En festivos puede cambiar: pregúntanos por WhatsApp.',
  sTitle:'Lo que hacemos',sSub:'Seis servicios. Elige uno y te lo dejamos marcado en la reserva. Precios en la barbería.',book:'Reservar este',
- b1:'Siéntate.',b2:'Dinos cómo lo quieres.',b3:'Sal con el corte hecho.',chairLead:'Tijera, máquina, navaja y toalla caliente, en una silla en el centro de Palma.',
+ inT:'Así es por dentro',inP:'Sillones clásicos, espejos con luz y todo listo para tu corte, en el centro de Palma.',
  rateP:'La nota de nuestros clientes en Google.',rateL:'Leer las reseñas',rateW:'Escribir una reseña',rateN2:'¿Ya te has cortado con nosotros? Tu opinión ayuda a otros clientes a encontrarnos.',fReview:'Deja tu reseña en Google',
  bTitle:'Pide tu cita',bSub:'Sin llamadas. Elige servicio, día y hora, y envíanos la solicitud por WhatsApp.',
  st1:'Elige',st1b:'Servicio, día y hora en este formulario.',st2:'Envía',st2b:'WhatsApp se abre con el mensaje ya escrito.',st3:'Confirma',st3b:'El barbero te responde para confirmar la hora.',
- lService:'Servicio',lDay:'Día',lTime:'Hora',lBarber:'Barbero',any:'Cualquiera',fBarbers:'Barberos',lName:'Tu nombre',lMsg:'Comentario (opcional)',send:'Preparar mensaje',openWa:'Abrir WhatsApp y enviar',
+ lService:'Servicio',lDay:'Día',lTime:'Hora',lBarber:'Barbero',any:'Cualquiera',fBarbers:'Barberos',lName:'Tu nombre',lMsg:'Comentario (opcional)',send:'Reservar por WhatsApp',openWa:'Abrir WhatsApp y enviar',
  doneNote:'El mensaje no se envía hasta que pulses enviar en WhatsApp. Si no se abre, escríbenos al',
  closeT:'Tu silla te espera.',igT:'Síguenos en Instagram',credits:'Fotos: @aa.barberstudio y @doctor_navs. La foto de corte infantil está creada con IA. Botón metálico: ThreeUI (MIT). Fuentes: Familjen Grotesk e Instrument Sans (OFL).',
  today:'Hoy',pick:'Elige día y hora para ver el resumen.',eDay:'Elige un día.',eTime:'Elige una hora.',eName:'Escribe tu nombre.',
@@ -444,11 +436,11 @@ en:{skip:'Skip to content',dark:'Dark mode',light:'Light mode',nServices:'Servic
  fHours:'Hours',fHoursV:'10 AM – 9 PM',fPhone:'Phone',fAcc:'Access',fAccV:'Wheelchair accessible entrance',fRate:'Rated 4.9',
  hNote:'Hours as listed on Google. They may change on holidays: ask us on WhatsApp.',
  sTitle:'What we do',sSub:'Six services. Pick one and we fill it in on the booking form. Prices at the shop.',book:'Book this',
- b1:'Take a seat.',b2:'Tell us how you want it.',b3:'Walk out with it done.',chairLead:'Scissors, clippers, razor and hot towel, in one chair in central Palma.',
+ inT:'Inside the shop',inP:'Classic chairs, lit mirrors and everything ready for your cut, in central Palma.',
  rateP:'What our clients give us on Google.',rateL:'Read the reviews',rateW:'Write a review',rateN2:'Had a cut with us? Your review helps other people find us.',fReview:'Review us on Google',
  bTitle:'Book your cut',bSub:'No calls. Choose a service, day and time, and send us the request on WhatsApp.',
  st1:'Choose',st1b:'Service, day and time in this form.',st2:'Send',st2b:'WhatsApp opens with the message already written.',st3:'Confirm',st3b:'The barber replies to confirm your time.',
- lService:'Service',lDay:'Day',lTime:'Time',lBarber:'Barber',any:'Any',fBarbers:'Barbers',lName:'Your name',lMsg:'Note (optional)',send:'Prepare message',openWa:'Open WhatsApp and send',
+ lService:'Service',lDay:'Day',lTime:'Time',lBarber:'Barber',any:'Any',fBarbers:'Barbers',lName:'Your name',lMsg:'Note (optional)',send:'Book on WhatsApp',openWa:'Open WhatsApp and send',
  doneNote:'Nothing is sent until you press send in WhatsApp. If it does not open, message us at',
  closeT:'Your chair is waiting.',igT:'Follow us on Instagram',credits:'Photos: @aa.barberstudio and @doctor_navs. The kids cut photo is AI-generated. Metal button: ThreeUI (MIT). Fonts: Familjen Grotesk and Instrument Sans (OFL).',
  today:'Today',pick:'Pick a day and time to see your summary.',eDay:'Pick a day.',eTime:'Pick a time.',eName:'Enter your name.',
@@ -487,7 +479,7 @@ function render(){
     document.querySelector(`#book [data-l="${i}"]`).innerHTML=`<button type="button" class="pg" data-i="${i}" aria-label="${esc(L.book)}: ${esc(n)}">${media(i)}</button>`;
     document.querySelector(`#book [data-r="${i}"]`).innerHTML=`<div class="tx"><h3>${esc(n)}</h3><p>${esc(d)}</p><button type="button" class="link" data-i="${i}">${esc(L.book)}</button><span class="n">${i+1} / 6</span></div>`;
   });
-  seen?.disconnect();document.querySelectorAll('#servicios video').forEach(v=>seen?.observe(v));
+  seen?.disconnect();document.querySelectorAll('#servicios video,#local video').forEach(v=>seen?.observe(v));
   const sv=$('service'),cur=sv.value||String(st.svc);
   sv.innerHTML=L.svc.map(([n],i)=>`<option value="${i}">${esc(n)}</option>`).join('');sv.value=cur;
   $('days').innerHTML=dayList.map((d,i)=>`<button type="button" data-d="${i}" aria-pressed="${st.day===i}" aria-label="${esc(L.days[d.getDay()])} ${d.getDate()}"><span>${i===0?L.today:L.dshort[d.getDay()]}</span><b>${d.getDate()}</b></button>`).join('');
@@ -519,7 +511,8 @@ $('f').addEventListener('submit',e=>{
   err.textContent='';
   const text=L.msg(L.svc[$('service').value][0],fmtDay(st.day),st.time,bName(st.barber||'any'),n,$('msg').value.trim());
   $('wa').href=`https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
-  $('done').classList.add('on');$('wa').focus();
+  $('done').classList.add('on');
+  const w=window.open($('wa').href,'_blank');if(w)w.opener=null;else location.href=$('wa').href;
 });
 // nav: solid after hero top, hide on scroll down, show on scroll up; phone bar after hero button leaves
 let lastY=scrollY;
@@ -1318,14 +1311,12 @@ if(!window.gsap||!window.ScrollTrigger)return;
 gsap.registerPlugin(ScrollTrigger);
 document.documentElement.classList.add('gs');
 const mm=gsap.matchMedia();
-const chair=window.AAchair={p:0};
 
 mm.add({motion:'(prefers-reduced-motion: no-preference)',calm:'(prefers-reduced-motion: reduce)',wide:'(min-width: 861px)',tall:'(min-height: 560px)'},ctx=>{
   const {motion,wide,tall}=ctx.conditions;
   const rv=gsap.utils.toArray('.rv');
   if(!motion){
     gsap.set(rv,{opacity:1});
-    chair.p=.5;
     return;
   }
   // hero entrance
@@ -1363,14 +1354,6 @@ mm.add({motion:'(prefers-reduced-motion: no-preference)',calm:'(prefers-reduced-
     gsap.utils.toArray('#track .card').forEach((c,i)=>gsap.fromTo(c,{opacity:0,y:40},{opacity:1,y:0,duration:.8,delay:wide?(i%3)*.1:0,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 85%',once:true}}));
   }
 
-  // chair: pinned, scroll turns the chair and swaps three lines
-  const beats=gsap.utils.toArray('#beats p');
-  const ctl=gsap.timeline({scrollTrigger:{trigger:'#silla',start:'top top',end:'+=220%',pin:true,scrub:.8,
-    onUpdate:s=>{chair.p=s.progress}}});
-  beats.forEach((b,i)=>{if(i===0)return;ctl.to(beats[i-1],{autoAlpha:0,y:-30,duration:.4},i).fromTo(b,{autoAlpha:0,y:30},{autoAlpha:1,y:0,duration:.4},i+.15)});
-  ctl.to({},{duration:.6});
-
-
   // rating counts up
   const rn={v:0};
   gsap.to(rn,{v:4.9,duration:1.4,ease:'power2.out',scrollTrigger:{trigger:'#google',start:'top 75%',once:true},
@@ -1387,78 +1370,6 @@ addEventListener('load',()=>ScrollTrigger.refresh());
 })();
 </script>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module">
-import * as THREE from 'three';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {RoundedBoxGeometry as RB} from 'three/addons/geometries/RoundedBoxGeometry.js';
-{
-const stage=document.getElementById('silla'),canvas=document.getElementById('c3d');
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const R=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
-R.setPixelRatio(Math.min(devicePixelRatio,2));
-R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.0;
-R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
-const scene=new THREE.Scene();
-const pm=new THREE.PMREMGenerator(R);
-scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=.8;
-const cam=new THREE.PerspectiveCamera(30,1,.1,100);
-// one light from upper left; leather in cognac, steel and chrome
-const chrome=new THREE.MeshStandardMaterial({color:0xffffff,metalness:1,roughness:.12});
-const steel=new THREE.MeshStandardMaterial({color:0xdcdfe4,metalness:1,roughness:.22});
-const leather=new THREE.MeshPhysicalMaterial({color:0x5a3018,roughness:.48,clearcoat:.55,clearcoatRoughness:.3,sheen:.3,sheenColor:new THREE.Color(0xc58a52),sheenRoughness:.6});
-const rubber=new THREE.MeshStandardMaterial({color:0x0b0b0c,roughness:.6});
-const floorM=new THREE.ShadowMaterial({opacity:.5});
-const add=(geo,mat,x=0,y=0,z=0,parent=rig,shadow=true)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=shadow;m.receiveShadow=true;parent.add(m);return m};
-const rig=new THREE.Group();scene.add(rig);
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),floorM);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
-const chair=new THREE.Group();rig.add(chair);
-const prof=[[0,0],[1.05,0],[1.1,.04],[1.0,.12],[.35,.2],[.22,.28],[0,.3]].map(([x,y])=>new THREE.Vector2(x,y));
-add(new THREE.LatheGeometry(prof,96),chrome,0,0,0,chair);
-add(new THREE.CylinderGeometry(.15,.19,.95,48),chrome,0,.75,0,chair);
-add(new THREE.CylinderGeometry(.24,.24,.1,48),rubber,0,1.1,0,chair);
-const pd=add(new THREE.BoxGeometry(.55,.04,.16),chrome,.5,.34,.35,chair);pd.rotation.y=-.6;
-add(new RB(1.6,.08,1.4,4,.03),chrome,0,1.2,0,chair);
-add(new RB(1.55,.32,1.4,6,.14),leather,0,1.4,0,chair);
-const back=add(new RB(1.4,1.55,.3,6,.14),leather,0,2.3,-.62,chair);back.rotation.x=-.12;
-for(const x of[-.35,0,.35]){const l=add(new THREE.BoxGeometry(.012,1.3,.02),new THREE.MeshStandardMaterial({color:0x2a160b,roughness:.8}),x,2.3,-.46,chair,false);l.rotation.x=-.12}
-add(new THREE.CylinderGeometry(.035,.035,.3,16),chrome,0,3.12,-.74,chair);
-add(new RB(.85,.3,.26,4,.12),leather,0,3.3,-.76,chair);
-for(const s of[-1,1]){
-  add(new RB(.24,.15,1.3,4,.06),leather,s*.9,1.88,.02,chair);
-  for(const z of[-.35,.38])add(new THREE.CylinderGeometry(.035,.035,.36,16),chrome,s*.9,1.64,z,chair);
-  add(new THREE.SphereGeometry(.07,24,16),chrome,s*.9,1.88,.68,chair);
-  const t=add(new THREE.CylinderGeometry(.035,.035,.88,16),chrome,s*.45,.9,.96,chair);t.rotation.x=-.66;
-}
-add(new RB(1.15,.05,.45,4,.02),chrome,0,.55,1.25,chair);
-// scissors that open and close with the scroll
-const sc=new THREE.Group();sc.position.set(1.9,2.9,.9);sc.scale.setScalar(.6);scene.add(sc);
-const halfS=()=>{const h=new THREE.Group();
-  const s=new THREE.Shape();s.moveTo(-.15,-.06);s.lineTo(.1,-.09);s.quadraticCurveTo(1.4,-.05,2.2,.02);s.quadraticCurveTo(1.3,.1,.1,.1);s.lineTo(-.15,.06);
-  const b=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:.04,bevelEnabled:true,bevelThickness:.012,bevelSize:.012,bevelSegments:2}),steel);b.castShadow=true;h.add(b);
-  const sh=new THREE.Mesh(new THREE.BoxGeometry(.65,.07,.05),steel);sh.position.set(-.42,-.18,.02);sh.rotation.z=.55;h.add(sh);
-  const r=new THREE.Mesh(new THREE.TorusGeometry(.3,.065,20,48),steel);r.position.set(-.95,-.42,.02);r.castShadow=true;h.add(r);return h};
-const s1=halfS(),s2=halfS();s2.scale.y=-1;s2.position.z=.06;sc.add(s1,s2);
-add(new THREE.CylinderGeometry(.06,.06,.14,24),chrome,0,0,.03,sc).rotation.x=Math.PI/2;
-const key=new THREE.DirectionalLight(0xfff4e8,2.4);key.position.set(-4,8,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024);
-Object.assign(key.shadow.camera,{left:-5,right:5,top:5,bottom:-5,near:1,far:24});key.shadow.bias=-.0005;key.shadow.radius=5;scene.add(key);
-const rim=new THREE.PointLight(0xc58a52,30,14);rim.position.set(4,3,-3);scene.add(rim);
-const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;
-  const narrow=w/h<.95;cam.position.set(narrow?0:-1.6,3.4,narrow?12.5:10.5);cam.lookAt(narrow?0:-1.9,1.75,0);
-  rig.position.x=narrow?0:.2;cam.updateProjectionMatrix()};
-new ResizeObserver(size).observe(stage);size();
-let on=true,raf=0,cur=0;const clock=new THREE.Clock();
-new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on)loop()}).observe(stage);
-function loop(){cancelAnimationFrame(raf);if(!on||document.hidden)return;raf=requestAnimationFrame(loop);
-  const t=clock.getElapsedTime(),p=window.AAchair?window.AAchair.p:.5;
-  cur+=(p-cur)*.08;
-  rig.rotation.y=-.9+cur*Math.PI*1.25+(still?0:Math.sin(t*.4)*.04);
-  const a=.05+Math.abs(Math.sin(cur*Math.PI*3))*.32;s1.rotation.z=a;s2.rotation.z=-a;
-  sc.rotation.set(.2,-.4+cur*1.6,-.8);sc.position.y=2.9+(still?0:Math.sin(t*1.1)*.08);
-  R.render(scene,cam)}
-document.addEventListener('visibilitychange',loop);
-loop();
-}
-</script>
+
 </body>
 </html>
