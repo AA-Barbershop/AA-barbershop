@@ -126,7 +126,7 @@ html:not([data-theme=dark]) .lm-plate{box-shadow:0 5px 12px rgba(20,16,10,.26),0
 .rows{list-style:none;border-top:1px solid var(--line)}
 .rows li{display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:1px solid var(--line);min-height:56px;align-items:baseline}
 .rows li span:first-child{color:var(--mute)}
-.rows li b{font-weight:600;text-align:right}
+.rows .mail{overflow-wrap:anywhere}.rows li b{font-weight:600;text-align:right}
 .visit .acts{margin-top:28px}
 .visit .shop{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);margin-bottom:clamp(40px,6vw,80px)}
 @media (max-width:860px){.visit .shop{aspect-ratio:4/3}}
@@ -193,6 +193,23 @@ html:not([data-theme=dark]) .lm-plate{box-shadow:0 5px 12px rgba(20,16,10,.26),0
 .flip .tx .link{background:none;border:0;border-bottom:1px solid currentColor;cursor:pointer;font-size:17px;color:inherit}
 .flip .tx .n{font:500 16px var(--body);color:var(--mute);margin-top:auto;align-self:flex-end}
 .flip .pg:focus-visible{outline-offset:-6px}
+
+/* Imane's services */
+.im{background:var(--bg)}
+.im .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.im .lead{margin-top:22px;max-width:34ch}
+.iml{list-style:none;border-top:1px solid var(--line)}
+.iml button{width:100%;display:flex;align-items:center;gap:18px;min-height:76px;padding:12px 4px;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer;text-align:left;transition:padding .25s,border-color .25s}
+.iml button:hover{padding-left:12px;border-color:var(--ink)}
+.iml .ic{width:30px;height:30px;flex:none;color:var(--acc)}
+.iml b{font:700 clamp(20px,2vw,26px)/1.15 var(--disp);letter-spacing:-.02em;display:block}
+.iml small{display:block;color:var(--mute);font-size:15px;margin-top:3px}
+.iml .bk{margin-left:auto;flex:none;font-weight:600;font-size:16px;border-bottom:1px solid currentColor}
+@media (max-width:860px){.im .grid{grid-template-columns:1fr}.im .lead{max-width:none}}
+@media (max-width:480px){.iml button{gap:14px}.iml .bk{font-size:15px}.iml .ic{width:26px;height:26px}}
+.iml button>span:not(.bk){min-width:0;overflow-wrap:anywhere;hyphens:auto}
+@media (max-width:370px){.iml button{gap:10px}.iml b{font-size:17px}.iml .bk{font-size:14px}}
+#barbers button[hidden]{display:none}
 
 /* inside the shop */
 .inside .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:center}
@@ -335,14 +352,16 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       </div>
     </div>
     <ul class="rows rv">
-      <li><span data-t="fHours">Horario</span><b data-t="fHoursV">10:00 – 21:00</b></li>
+      <li><span data-t="fHours">Lunes a sábado</span><b data-t="fHoursV">10:00 – 21:00</b></li>
+      <li><span data-t="fSun">Domingo</span><b data-t="fSunV">10:00 – 19:00</b></li>
       <li><span data-t="fPhone">Teléfono</span><b><a href="tel:+34651161301">651 16 13 01</a></b></li>
+      <li><span>Email</span><b class="mail"><a href="mailto:ahmed_saruul@yahoo.com">ahmed_saruul@yahoo.com</a></b></li>
       <li><span data-t="fBarbers">Barberos</span><b>Nabil · Imad · Imane</b></li>
       <li><span data-t="fAcc">Acceso</span><b data-t="fAccV">Entrada accesible en silla de ruedas</b></li>
       <li><span>Google</span><b data-t="fRate">4,9 de valoración</b></li>
     </ul>
   </div>
-  <div class="wrap"><p class="lead rv" style="margin-top:28px;font-size:15px" data-t="hNote">Horario según Google. En festivos puede cambiar: pregúntanos por WhatsApp.</p></div>
+  <div class="wrap"><p class="lead rv" style="margin-top:28px;font-size:15px" data-t="hNote">En festivos el horario puede cambiar: pregúntanos por WhatsApp.</p></div>
 </section>
 
 <section class="svc" id="servicios">
@@ -355,6 +374,16 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     <div class="flip" id="book"></div>
     <button type="button" class="turn prev" id="pgPrev" data-t-label="pgPrev" aria-label="Página anterior" aria-controls="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button type="button" class="turn next" id="pgNext" data-t-label="pgNext" aria-label="Página siguiente" aria-controls="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+</section>
+
+<section class="im pad" id="imane">
+  <div class="wrap grid">
+    <div class="rv">
+      <h2 data-t="imT">Con Imane</h2>
+      <p class="lead" data-t="imP">Cejas, color, limpieza facial y tratamientos para el pelo. Elige uno y te lo dejamos marcado en la reserva.</p>
+    </div>
+    <ul class="iml rv" id="imList"></ul>
   </div>
 </section>
 
@@ -445,9 +474,9 @@ es:{skip:'Saltar al contenido',dark:'Modo oscuro',light:'Modo claro',nServices:'
  heroAlt:'Un barbero de A&A corta el pelo a un cliente en la barbería',shopAlt:'La fachada de A&A Barbershop en Av. de Jaume III',h1a:'El corte que pides,',h1b:'en Jaume III.',
  sub:'Barbería en Av. de Jaume III, 26, en el centro de Palma. 4,9 en Google. Elige tu hora y reserva por WhatsApp.',
  ctaBook:'Pedir cita',call:'Llamar',vTitle:'Dónde estamos',vIn:'07012 Palma. En el edificio de HM Hotels, en pleno centro.',vDir:'Cómo llegar',vWa:'Escribir por WhatsApp',
- fHours:'Horario',fHoursV:'10:00 – 21:00',fPhone:'Teléfono',fAcc:'Acceso',fAccV:'Entrada accesible en silla de ruedas',fRate:'4,9 de valoración',
- hNote:'Horario según Google. En festivos puede cambiar: pregúntanos por WhatsApp.',
- sTitle:'Lo que hacemos',sSub:'Seis servicios. Elige uno y te lo dejamos marcado en la reserva. Precios en la barbería.',book:'Reservar este',report:'Avisar de un problema en la web',reportMsg:'Hola, he encontrado un problema en la web: ',pgPrev:'Página anterior',pgNext:'Página siguiente',
+ fHours:'Lunes a sábado',fSun:'Domingo',fSunV:'10:00 – 19:00',fHoursV:'10:00 – 21:00',fPhone:'Teléfono',fAcc:'Acceso',fAccV:'Entrada accesible en silla de ruedas',fRate:'4,9 de valoración',
+ hNote:'En festivos el horario puede cambiar: pregúntanos por WhatsApp.',
+ sTitle:'Lo que hacemos',sSub:'Seis servicios. Elige uno y te lo dejamos marcado en la reserva. Precios en la barbería.',book:'Reservar este',imT:'Con Imane',imP:'Cejas, color, limpieza facial y tratamientos para el pelo. Elige uno y te lo dejamos marcado en la reserva.',gShop:'Barbería',imane:[['Cejas',''],['Cejas y color',''],['Limpieza facial',''],['Corte',''],['Lavar y secar',''],['Color',''],['Keratina','Tratamientos para el pelo']],report:'Avisar de un problema en la web',reportMsg:'Hola, he encontrado un problema en la web: ',pgPrev:'Página anterior',pgNext:'Página siguiente',
  inT:'Así es por dentro',inP:'Sillones clásicos, espejos con luz y todo listo para tu corte, en el centro de Palma.',
  rateP:'La nota de nuestros clientes en Google.',rateL:'Leer las reseñas',rateW:'Escribir una reseña',rateN2:'¿Ya te has cortado con nosotros? Tu opinión ayuda a otros clientes a encontrarnos.',fReview:'Deja tu reseña en Google',
  bTitle:'Pide tu cita',bSub:'Sin llamadas. Elige servicio, día y hora, y envíanos la solicitud por WhatsApp.',
@@ -463,9 +492,9 @@ en:{skip:'Skip to content',dark:'Dark mode',light:'Light mode',nServices:'Servic
  heroAlt:'An A&A barber cutting a client\'s hair in the shop',shopAlt:'The front of A&A Barbershop on Av. de Jaume III',h1a:'The cut you ask for,',h1b:'on Jaume III.',
  sub:'Barber shop at Av. de Jaume III, 26, in central Palma. Rated 4.9 on Google. Pick a time and book on WhatsApp.',
  ctaBook:'Book a cut',call:'Call',vTitle:'Find us',vIn:'07012 Palma. Inside the HM Hotels building, right in the centre.',vDir:'Get directions',vWa:'Message on WhatsApp',
- fHours:'Hours',fHoursV:'10 AM – 9 PM',fPhone:'Phone',fAcc:'Access',fAccV:'Wheelchair accessible entrance',fRate:'Rated 4.9',
- hNote:'Hours as listed on Google. They may change on holidays: ask us on WhatsApp.',
- sTitle:'What we do',sSub:'Six services. Pick one and we fill it in on the booking form. Prices at the shop.',book:'Book this',report:'Report a problem with the site',reportMsg:'Hi, I found a problem on the website: ',pgPrev:'Previous page',pgNext:'Next page',
+ fHours:'Monday to Saturday',fSun:'Sunday',fSunV:'10 AM – 7 PM',fHoursV:'10 AM – 9 PM',fPhone:'Phone',fAcc:'Access',fAccV:'Wheelchair accessible entrance',fRate:'Rated 4.9',
+ hNote:'Hours may change on holidays: ask us on WhatsApp.',
+ sTitle:'What we do',sSub:'Six services. Pick one and we fill it in on the booking form. Prices at the shop.',book:'Book this',imT:'With Imane',imP:'Brows, colour, facials and hair treatments. Pick one and we fill it in on the booking form.',gShop:'Barber shop',imane:[['Brows',''],['Brows and colour',''],['Facial cleansing',''],['Cut',''],['Wash and blow-dry',''],['Colour',''],['Keratin','Hair treatments']],report:'Report a problem with the site',reportMsg:'Hi, I found a problem on the website: ',pgPrev:'Previous page',pgNext:'Next page',
  inT:'Inside the shop',inP:'Classic chairs, lit mirrors and everything ready for your cut, in central Palma.',
  rateP:'What our clients give us on Google.',rateL:'Read the reviews',rateW:'Write a review',rateN2:'Had a cut with us? Your review helps other people find us.',fReview:'Review us on Google',
  bTitle:'Book your cut',bSub:'No calls. Choose a service, day and time, and send us the request on WhatsApp.',
@@ -481,9 +510,9 @@ de:{skip:'Zum Inhalt springen',dark:'Dunkler Modus',light:'Heller Modus',nServic
  heroAlt:'Ein Barber von A&A schneidet einem Kunden im Salon die Haare',shopAlt:'Die Fassade von A&A Barbershop in der Av. de Jaume III',h1a:'Dein Wunschschnitt,',h1b:'in der Jaume III.',
  sub:'Barbershop in der Av. de Jaume III, 26, im Zentrum von Palma. 4,9 bei Google. Wähle deine Uhrzeit und buche per WhatsApp.',
  ctaBook:'Buchen',call:'Anrufen',vTitle:'So findest du uns',vIn:'07012 Palma. Im Gebäude von HM Hotels, mitten im Zentrum.',vDir:'Route anzeigen',vWa:'Per WhatsApp schreiben',
- fHours:'Öffnungszeiten',fHoursV:'10:00 – 21:00',fPhone:'Telefon',fAcc:'Zugang',fAccV:'Rollstuhlgerechter Eingang',fRate:'Bewertung 4,9',
- hNote:'Öffnungszeiten laut Google. An Feiertagen können sie abweichen: Frag uns per WhatsApp.',
- sTitle:'Was wir machen',sSub:'Sechs Leistungen. Wähle eine aus und wir tragen sie ins Buchungsformular ein. Preise im Salon.',book:'Jetzt buchen',report:'Problem mit der Website melden',reportMsg:'Hallo, ich habe ein Problem auf der Website gefunden (problema en la web): ',pgPrev:'Vorherige Seite',pgNext:'Nächste Seite',
+ fHours:'Montag bis Samstag',fSun:'Sonntag',fSunV:'10:00 – 19:00',fHoursV:'10:00 – 21:00',fPhone:'Telefon',fAcc:'Zugang',fAccV:'Rollstuhlgerechter Eingang',fRate:'Bewertung 4,9',
+ hNote:'An Feiertagen können die Öffnungszeiten abweichen: Frag uns per WhatsApp.',
+ sTitle:'Was wir machen',sSub:'Sechs Leistungen. Wähle eine aus und wir tragen sie ins Buchungsformular ein. Preise im Salon.',book:'Jetzt buchen',imT:'Bei Imane',imP:'Augenbrauen, Farbe, Gesichtsreinigung und Haarbehandlungen. Wähle etwas aus und wir tragen es ins Buchungsformular ein.',gShop:'Barbershop',imane:[['Augenbrauen',''],['Augenbrauen und Farbe',''],['Gesichtsreinigung',''],['Schnitt',''],['Waschen und Föhnen',''],['Farbe',''],['Keratin','Haarbehandlungen']],report:'Problem mit der Website melden',reportMsg:'Hallo, ich habe ein Problem auf der Website gefunden (problema en la web): ',pgPrev:'Vorherige Seite',pgNext:'Nächste Seite',
  inT:'So sieht es bei uns aus',inP:'Klassische Stühle, beleuchtete Spiegel und alles bereit für deinen Schnitt, im Zentrum von Palma.',
  rateP:'So bewerten uns unsere Kunden bei Google.',rateL:'Bewertungen lesen',rateW:'Bewertung schreiben',rateN2:'Warst du schon bei uns? Deine Bewertung hilft anderen, uns zu finden.',fReview:'Bewerte uns bei Google',
  bTitle:'Buche deinen Termin',bSub:'Ohne Anruf. Wähle Leistung, Tag und Uhrzeit und schick uns die Anfrage per WhatsApp.',
@@ -496,16 +525,22 @@ de:{skip:'Zum Inhalt springen',dark:'Dunkler Modus',light:'Heller Modus',nServic
  svc:[['Haarschnitt','Schere oder Maschine, Waschen und Stylen.'],['Fade','Übergang nach Maß, Konturen inklusive.'],['Bart','Trimmen, Konturen mit dem Messer und heißes Tuch.'],['Schnitt + Bart','Das komplette Programm.'],['Kinderschnitt','Für die Kleinen.'],['Muster & Brauen','Linien, Muster und Augenbrauen.']],
  msg:(s,d,t,b,n,c)=>`Hallo A&A Barbershop, ich möchte einen Termin (cita):\n• Servicio: ${s}\n• Día: ${d}\n• Hora: ${t}\n• Barbero: ${b}\n• Nombre: ${n}${c?`\n• Comentario: ${c}`:''}\nDanke!`}
 };
-const PHONE='34651161301',OPEN=10,CLOSE=21,STEP=30,DAYS=14;
+const PHONE='34651161301',OPEN=10,CLOSE=21,CLOSE_SUN=19,STEP=30,DAYS=14;
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lang='es',st={svc:0,day:null,time:null,barber:'any'};
+const IMIC=['<path d="M3 9c4-4 11-5 18-1M4 16c4-4 12-4 16 0-4 4-12 4-16 0z"/><circle cx="12" cy="16" r="1.500"/>', '<path d="M3 8c3-3 8-4 13-2M3 15c3-3 9-3 12 0-3 3-9 3-12 0z"/><path d="M19 11c1.500 2 2.500 3.200 2.500 4.700a2.500 2.500 0 0 1-5 0c0-1.500 1-2.700 2.500-4.700z"/>', '<path d="M6 9c0-4 2.500-6 6-6s6 2 6 6v3c0 5-3 9-6 9s-6-4-6-9z"/><path d="M9 11h.01M15 11h.01M10 16c1.300 1 2.700 1 4 0"/>', '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.100 15.900M14.500 14.500L20 20M8.100 8.100L12 12"/>', '<path d="M3 8a5 5 0 0 1 5-5h9l4 2v6l-4 2H8a5 5 0 0 1-5-5zM8 13l1.500 8h4L12 13"/><circle cx="8" cy="8" r="1.500"/>', '<path d="M12 3c4 5 6.500 8 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 11 8 8 12 3z"/><path d="M9 15a3 3 0 0 0 3 3"/>', '<path d="M7 3c-3 6 3 12 0 18M12 3c-3 6 3 12 0 18M17 3c-3 6 3 12 0 18"/>'];
+const svcName=(L,i)=>+i<L.svc.length?L.svc[i][0]:L.imane[i-L.svc.length][0],isIm=()=>+$('service').value>=6;
+// her list is booked with her; barber services with Nabil, Imad or either
+function fitBarber(){const im=isIm();if(im)st.barber='Imane';else if(st.barber==='Imane')st.barber='any';
+  $('barbers').querySelectorAll('button').forEach(x=>{x.hidden=(x.dataset.b==='Imane')!==im;x.setAttribute('aria-pressed',x.dataset.b===(st.barber||'any'))})}
+const pickSvc=i=>{$('service').value=i;fitBarber();summary();$('done').classList.remove('on');$('reservar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});setTimeout(()=>$('service').focus({preventScroll:true}),600)};
 const BARBERS=['any','Nabil','Imad','Imane'];const bName=b=>b==='any'?T[lang].any:b;
 let picked=null;try{const l=localStorage.getItem('aa-lang');if(l in T)picked=l}catch(e){}
 if(picked)lang=picked;else{const w=(navigator.languages||[navigator.language||'es']).map(x=>x.slice(0,2).toLowerCase()).map(x=>['ca','gl','eu'].includes(x)?'es':x);lang=w.find(x=>x in T)||'en'}
 const today=new Date();today.setHours(0,0,0,0);
 const dayList=[...Array(DAYS)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i);return d});
-function slotsFor(d){const out=[],now=new Date();for(let m=OPEN*60;m<=CLOSE*60-STEP;m+=STEP){const t=`${String(m/60|0).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;const dt=new Date(d);dt.setHours(m/60|0,m%60);out.push({t,past:dt<=now})}return out}
+function slotsFor(d){const out=[],now=new Date(),end=(d.getDay()===0?CLOSE_SUN:CLOSE)*60;for(let m=OPEN*60;m<=end-STEP;m+=STEP){const t=`${String(m/60|0).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;const dt=new Date(d);dt.setHours(m/60|0,m%60);out.push({t,past:dt<=now})}return out}
 
 window.AA={lang:()=>lang};
 // first service plays a short silent clip of a real cut; the rest are photos
@@ -532,9 +567,11 @@ function render(){
   });
   seen?.disconnect();document.querySelectorAll('#servicios video,#local video').forEach(v=>seen?.observe(v));
   const sv=$('service'),cur=sv.value||String(st.svc);
-  sv.innerHTML=L.svc.map(([n],i)=>`<option value="${i}">${esc(n)}</option>`).join('');sv.value=cur;
+  const opt=k=>([n],i)=>`<option value="${i+k}">${esc(n)}</option>`;
+  sv.innerHTML=`<optgroup label="${esc(L.gShop)}">${L.svc.map(opt(0)).join('')}</optgroup><optgroup label="${esc(L.imT)}">${L.imane.map(opt(6)).join('')}</optgroup>`;sv.value=cur;
+  $('imList').innerHTML=L.imane.map(([n,d],i)=>`<li><button type="button" data-i="${i+6}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IMIC[i]}</svg><span><b>${esc(n)}</b>${d?`<small>${esc(d)}</small>`:''}</span><span class="bk">${esc(L.book)}</span></button></li>`).join('');
   $('days').innerHTML=dayList.map((d,i)=>`<button type="button" data-d="${i}" aria-pressed="${st.day===i}" aria-label="${esc(L.days[d.getDay()])} ${d.getDate()}"><span>${i===0?L.today:L.dshort[d.getDay()]}</span><b>${d.getDate()}</b></button>`).join('');
-  $('barbers').innerHTML=BARBERS.map(b=>`<button type="button" data-b="${b}" aria-pressed="${(st.barber||'any')===b}">${esc(bName(b))}</button>`).join('');
+  $('barbers').innerHTML=BARBERS.map(b=>`<button type="button" data-b="${b}" aria-pressed="${(st.barber||'any')===b}">${esc(bName(b))}</button>`).join('');fitBarber();
   renderSlots();summary();
   document.dispatchEvent(new Event('aa:render'));
 }
@@ -543,15 +580,15 @@ function renderSlots(){
   $('slots').innerHTML=slotsFor(dayList[st.day]).map(s=>`<button type="button" data-t2="${s.t}" ${s.past?'disabled':''} aria-pressed="${st.time===s.t}">${s.t}</button>`).join('');
 }
 function fmtDay(i,g=lang){const d=dayList[i],L=T[g];return `${L.days[d.getDay()]}${g==='de'?',':''} ${d.toLocaleDateString({es:'es-ES',en:'en-GB',de:'de-DE'}[g],{day:'numeric',month:'long'})}`}
-function summary(){const L=T[lang],s=$('sum');if(st.day===null||!st.time){s.textContent=L.pick;s.className='sum';return}s.textContent=`${L.svc[$('service').value][0]} · ${fmtDay(st.day)} · ${st.time}${st.barber&&st.barber!=='any'?' · '+st.barber:''}`;s.className='sum ok'}
+function summary(){const L=T[lang],s=$('sum');if(st.day===null||!st.time){s.textContent=L.pick;s.className='sum';return}s.textContent=`${svcName(L,$('service').value)} · ${fmtDay(st.day)} · ${st.time}${st.barber&&st.barber!=='any'?' · '+st.barber:''}`;s.className='sum ok'}
 function paintMode(){const d=document.documentElement.dataset.theme==='dark',m=$('mode');m.setAttribute('aria-pressed',d);m.setAttribute('aria-label',T[lang].dark);m.title=d?T[lang].light:T[lang].dark;
   document.querySelector('meta[name=theme-color]').content=d?'#0d0d0e':'#ffffff';document.querySelector('meta[name=color-scheme]').content=d?'dark':'only light'}
 $('mode').addEventListener('click',()=>{const r=document.documentElement,d=r.dataset.theme!=='dark';try{localStorage.setItem('aa-theme-pick',(d?'dark':'light')+'|'+(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}catch(e){}if(d)r.dataset.theme='dark';else delete r.dataset.theme;paintMode()});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{AAtheme();paintMode()});
 const setLang=l=>{lang=l;try{localStorage.setItem('aa-lang',l)}catch(e){}render()};
 $('l-es').addEventListener('click',()=>setLang('es'));$('l-en').addEventListener('click',()=>setLang('en'));$('l-de').addEventListener('click',()=>setLang('de'));
-$('servicios').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;$('service').value=b.dataset.i;summary();$('reservar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});setTimeout(()=>$('service').focus({preventScroll:true}),600)});
-$('service').addEventListener('change',summary);
+for(const id of['servicios','imane'])$(id).addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)pickSvc(b.dataset.i)});
+$('service').addEventListener('change',()=>{fitBarber();summary();$('done').classList.remove('on')});
 $('barbers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.barber=b.dataset.b;$('barbers').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));summary();$('done').classList.remove('on')});
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.day=+b.dataset.d;st.time=null;$('days').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderSlots();summary();$('done').classList.remove('on')});
 $('slots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st.time=b.dataset.t2;$('slots').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));summary();$('done').classList.remove('on')});
@@ -562,7 +599,7 @@ $('f').addEventListener('submit',e=>{
   const n=$('name').value.trim();if(!n){err.textContent=L.eName;$('name').focus();return}
   err.textContent='';
   const E=lang==='de'?T.es:L,bb=st.barber||'any';
-  const text=L.msg(E.svc[$('service').value][0],fmtDay(st.day,lang==='de'?'es':lang),st.time,bb==='any'?E.any:bb,n,$('msg').value.trim());
+  const text=L.msg(svcName(E,$('service').value),fmtDay(st.day,lang==='de'?'es':lang),st.time,bb==='any'?E.any:bb,n,$('msg').value.trim());
   $('wa').href=`https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
   $('done').classList.add('on');
   const w=window.open($('wa').href,'_blank');if(w)w.opener=null;else location.href=$('wa').href;
