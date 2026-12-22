@@ -468,7 +468,7 @@ function slotsFor(d){const out=[],now=new Date();for(let m=OPEN*60;m<=CLOSE*60-S
 
 window.AA={lang:()=>lang};
 // first service plays a short silent clip of a real cut; the rest are photos
-const media=i=>i===0?'<video src="img/corte-airpods.mp4" poster="img/corte-airpods.webp" muted loop playsinline preload="none" width="720" height="720" aria-hidden="true" tabindex="-1"></video>':`<img src="img/${['','r1','barba','corte-barba','infantil-ia','detalle'][i]}.webp" alt="" loading="lazy" width="960" height="960">`;
+const media=i=>i===0?'<video src="img/corte-reel.mp4" poster="img/corte-reel.webp" muted loop playsinline preload="none" width="720" height="720" aria-hidden="true" tabindex="-1"></video>':`<img src="img/${['','r1','barba','corte-barba','infantil-ia','detalle'][i]}.webp" alt="" loading="lazy" width="960" height="960">`;
 const seen='IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.muted=true;v.play().catch(()=>{})}else v.pause()}),{threshold:.2}):null;
 function render(){
   const L=T[lang];
