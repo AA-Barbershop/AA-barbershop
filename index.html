@@ -124,8 +124,8 @@ section{position:relative}
 .card .pic:hover .go,.card .pic:focus-visible .go{opacity:1;transform:none}
 .card .pic .go{z-index:1}
 @media (hover:none){.card .pic .go{opacity:1;transform:none}}
-.card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-@media (hover:hover){.card .pic:hover img{transform:scale(1.04)}}
+.card .pic :is(img,video){display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.card .pic:hover :is(img,video){transform:scale(1.04)}}
 .card h3{font-size:clamp(28px,2.6vw,36px)}
 .card p{color:var(--mute);margin:10px 0 18px;max-width:30ch;font-size:17px}
 .card .n,.card .txt .grow{display:none}
@@ -161,7 +161,7 @@ section{position:relative}
 .face.l::after{background:linear-gradient(270deg,var(--gut),transparent 13%)}
 .face .sh{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:2}
 .book .pg{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer;color:inherit}
-.book .pg img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
+.book .pg :is(img,video){width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
 .book .tx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(28px,3.6vw,56px)}
 .book .tx h3{font-size:clamp(34px,4vw,58px);margin-top:auto}
 .book .tx p{color:var(--mute);font-size:clamp(17px,1.4vw,20px);margin:14px 0 28px;max-width:26ch}
@@ -466,6 +466,9 @@ const dayList=[...Array(DAYS)].map((_,i)=>{const d=new Date(today);d.setDate(d.g
 function slotsFor(d){const out=[],now=new Date();for(let m=OPEN*60;m<=CLOSE*60-STEP;m+=STEP){const t=`${String(m/60|0).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;const dt=new Date(d);dt.setHours(m/60|0,m%60);out.push({t,past:dt<=now})}return out}
 
 window.AA={lang:()=>lang};
+// first service plays a short silent clip of a real cut; the rest are photos
+const media=i=>i===0?'<video src="img/corte-video.mp4" poster="img/corte-video.webp" muted loop playsinline preload="none" width="720" height="720" aria-hidden="true" tabindex="-1"></video>':`<img src="img/${['','r1','barba','corte-barba','infantil-ia','detalle'][i]}.webp" alt="" loading="lazy" width="960" height="960">`;
+const seen='IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.muted=true;v.play().catch(()=>{})}else v.pause()}),{threshold:.2}):null;
 function render(){
   const L=T[lang];
   document.documentElement.lang=lang;
@@ -473,16 +476,17 @@ function render(){
   document.querySelectorAll('[data-t-alt]').forEach(e=>{e.alt=L[e.dataset.tAlt]});
   paintMode();
   $('l-es').setAttribute('aria-pressed',lang==='es');$('l-en').setAttribute('aria-pressed',lang==='en');
-  $('track').innerHTML=L.svc.map(([n,d],i)=>`<article class="card"><button type="button" class="pic" data-i="${i}" aria-label="${esc(L.book)}: ${esc(n)}"><img src="img/${['corte-ancho','r1','barba','corte-barba','infantil-ia','detalle'][i]}.webp" alt="" loading="lazy" width="960" height="960"><span class="go">${esc(L.book)}</span></button><div class="txt"><span class="n">${i+1} / 6</span><span class="grow"></span><h3>${esc(n)}</h3><p>${esc(d)}</p><button type="button" class="link" data-i="${i}">${esc(L.book)}</button></div></article>`).join('');
+  $('track').innerHTML=L.svc.map(([n,d],i)=>`<article class="card"><button type="button" class="pic" data-i="${i}" aria-label="${esc(L.book)}: ${esc(n)}">${media(i)}<span class="go">${esc(L.book)}</span></button><div class="txt"><span class="n">${i+1} / 6</span><span class="grow"></span><h3>${esc(n)}</h3><p>${esc(d)}</p><button type="button" class="link" data-i="${i}">${esc(L.book)}</button></div></article>`).join('');
   // same six services as pages of a book: photo on the left, text on the right
   if(!$('book').firstChild){
     const L_='<div class="face l"><div class="sl" data-l="#"></div><i class="sh"></i></div>',R_='<div class="face r"><div class="sl" data-r="#"></div><i class="sh"></i></div>';
     $('book').innerHTML='<div class="base l">'+L_.replace('#',0)+'</div><div class="base r">'+R_.replace('#',5)+'</div>'+[0,1,2,3,4].map(j=>'<div class="leaf">'+R_.replace('#',j)+L_.replace('#',j+1)+'</div>').join('');
   }
   L.svc.forEach(([n,d],i)=>{
-    document.querySelector(`#book [data-l="${i}"]`).innerHTML=`<button type="button" class="pg" data-i="${i}" aria-label="${esc(L.book)}: ${esc(n)}"><img src="${document.querySelectorAll('#track img')[i].getAttribute('src')}" alt="" loading="lazy" width="960" height="960"></button>`;
+    document.querySelector(`#book [data-l="${i}"]`).innerHTML=`<button type="button" class="pg" data-i="${i}" aria-label="${esc(L.book)}: ${esc(n)}">${media(i)}</button>`;
     document.querySelector(`#book [data-r="${i}"]`).innerHTML=`<div class="tx"><h3>${esc(n)}</h3><p>${esc(d)}</p><button type="button" class="link" data-i="${i}">${esc(L.book)}</button><span class="n">${i+1} / 6</span></div>`;
   });
+  seen?.disconnect();document.querySelectorAll('#servicios video').forEach(v=>seen?.observe(v));
   const sv=$('service'),cur=sv.value||String(st.svc);
   sv.innerHTML=L.svc.map(([n],i)=>`<option value="${i}">${esc(n)}</option>`).join('');sv.value=cur;
   $('days').innerHTML=dayList.map((d,i)=>`<button type="button" data-d="${i}" aria-pressed="${st.day===i}" aria-label="${esc(L.days[d.getDay()])} ${d.getDate()}"><span>${i===0?L.today:L.dshort[d.getDay()]}</span><b>${d.getDate()}</b></button>`).join('');
