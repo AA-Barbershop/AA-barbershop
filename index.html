@@ -117,6 +117,8 @@ html:not([data-theme=dark]) .lm-plate{box-shadow:0 5px 12px rgba(20,16,10,.26),0
 
 @media (max-width:860px){html:not([data-theme=dark]) .hero .ph::after{height:80%;background:linear-gradient(to top,#fff 52%,rgba(255,255,255,.86) 66%,rgba(255,255,255,0))}html:not([data-theme=dark]) .hero img{object-position:50% 0;height:74%}}
 
+.report{display:inline-flex;align-items:center;gap:8px;justify-self:start;align-self:flex-start;min-height:44px;padding:0 18px;border:1px solid var(--line2);border-radius:999px;text-decoration:none;font-size:15px}.report:hover{border-color:var(--ink)}.report .ico{width:17px;height:17px}
+
 /* visit */
 .visit .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,6vw,96px);align-items:start}
 .addr{font-family:var(--disp);font-weight:700;font-size:clamp(36px,4.6vw,64px);letter-spacing:-.035em;line-height:1}
@@ -428,6 +430,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="wrap">
     <div>A&amp;A Barbershop · Av. de Jaume III, 26, 07012 Palma · <a href="tel:+34651161301">651 16 13 01</a></div>
     <nav><a href="https://search.google.com/local/writereview?placeid=ChIJZ4VxQQCTlxIRvbGxU1HckbA" target="_blank" rel="noopener" data-t="fReview">Deja tu reseña en Google</a><a href="#servicios" data-t="nServices">Servicios</a><a href="#reservar" data-t="nBook">Pedir cita</a><a href="#visita" data-t="nVisit">Dónde estamos</a></nav>
+    <a class="report" id="report" href="https://wa.me/34651161301?text=Hola%2C%20he%20encontrado%20un%20problema%20en%20la%20web%3A%20" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4.500 3 4.500H5"/></svg><span data-t="report">Avisar de un problema en la web</span></a>
     <div data-t="credits">Fotos: @aa.barberstudio y @doctor_navs. La foto de corte infantil está creada con IA. Botón metálico: ThreeUI (MIT). Fuentes: Familjen Grotesk e Instrument Sans (OFL).</div>
   </div>
 </footer>
@@ -444,7 +447,7 @@ es:{skip:'Saltar al contenido',dark:'Modo oscuro',light:'Modo claro',nServices:'
  ctaBook:'Pedir cita',call:'Llamar',vTitle:'Dónde estamos',vIn:'07012 Palma. En el edificio de HM Hotels, en pleno centro.',vDir:'Cómo llegar',vWa:'Escribir por WhatsApp',
  fHours:'Horario',fHoursV:'10:00 – 21:00',fPhone:'Teléfono',fAcc:'Acceso',fAccV:'Entrada accesible en silla de ruedas',fRate:'4,9 de valoración',
  hNote:'Horario según Google. En festivos puede cambiar: pregúntanos por WhatsApp.',
- sTitle:'Lo que hacemos',sSub:'Seis servicios. Elige uno y te lo dejamos marcado en la reserva. Precios en la barbería.',book:'Reservar este',pgPrev:'Página anterior',pgNext:'Página siguiente',
+ sTitle:'Lo que hacemos',sSub:'Seis servicios. Elige uno y te lo dejamos marcado en la reserva. Precios en la barbería.',book:'Reservar este',report:'Avisar de un problema en la web',reportMsg:'Hola, he encontrado un problema en la web: ',pgPrev:'Página anterior',pgNext:'Página siguiente',
  inT:'Así es por dentro',inP:'Sillones clásicos, espejos con luz y todo listo para tu corte, en el centro de Palma.',
  rateP:'La nota de nuestros clientes en Google.',rateL:'Leer las reseñas',rateW:'Escribir una reseña',rateN2:'¿Ya te has cortado con nosotros? Tu opinión ayuda a otros clientes a encontrarnos.',fReview:'Deja tu reseña en Google',
  bTitle:'Pide tu cita',bSub:'Sin llamadas. Elige servicio, día y hora, y envíanos la solicitud por WhatsApp.',
@@ -462,7 +465,7 @@ en:{skip:'Skip to content',dark:'Dark mode',light:'Light mode',nServices:'Servic
  ctaBook:'Book a cut',call:'Call',vTitle:'Find us',vIn:'07012 Palma. Inside the HM Hotels building, right in the centre.',vDir:'Get directions',vWa:'Message on WhatsApp',
  fHours:'Hours',fHoursV:'10 AM – 9 PM',fPhone:'Phone',fAcc:'Access',fAccV:'Wheelchair accessible entrance',fRate:'Rated 4.9',
  hNote:'Hours as listed on Google. They may change on holidays: ask us on WhatsApp.',
- sTitle:'What we do',sSub:'Six services. Pick one and we fill it in on the booking form. Prices at the shop.',book:'Book this',pgPrev:'Previous page',pgNext:'Next page',
+ sTitle:'What we do',sSub:'Six services. Pick one and we fill it in on the booking form. Prices at the shop.',book:'Book this',report:'Report a problem with the site',reportMsg:'Hi, I found a problem on the website: ',pgPrev:'Previous page',pgNext:'Next page',
  inT:'Inside the shop',inP:'Classic chairs, lit mirrors and everything ready for your cut, in central Palma.',
  rateP:'What our clients give us on Google.',rateL:'Read the reviews',rateW:'Write a review',rateN2:'Had a cut with us? Your review helps other people find us.',fReview:'Review us on Google',
  bTitle:'Book your cut',bSub:'No calls. Choose a service, day and time, and send us the request on WhatsApp.',
@@ -480,7 +483,7 @@ de:{skip:'Zum Inhalt springen',dark:'Dunkler Modus',light:'Heller Modus',nServic
  ctaBook:'Buchen',call:'Anrufen',vTitle:'So findest du uns',vIn:'07012 Palma. Im Gebäude von HM Hotels, mitten im Zentrum.',vDir:'Route anzeigen',vWa:'Per WhatsApp schreiben',
  fHours:'Öffnungszeiten',fHoursV:'10:00 – 21:00',fPhone:'Telefon',fAcc:'Zugang',fAccV:'Rollstuhlgerechter Eingang',fRate:'Bewertung 4,9',
  hNote:'Öffnungszeiten laut Google. An Feiertagen können sie abweichen: Frag uns per WhatsApp.',
- sTitle:'Was wir machen',sSub:'Sechs Leistungen. Wähle eine aus und wir tragen sie ins Buchungsformular ein. Preise im Salon.',book:'Jetzt buchen',pgPrev:'Vorherige Seite',pgNext:'Nächste Seite',
+ sTitle:'Was wir machen',sSub:'Sechs Leistungen. Wähle eine aus und wir tragen sie ins Buchungsformular ein. Preise im Salon.',book:'Jetzt buchen',report:'Problem mit der Website melden',reportMsg:'Hallo, ich habe ein Problem auf der Website gefunden (problema en la web): ',pgPrev:'Vorherige Seite',pgNext:'Nächste Seite',
  inT:'So sieht es bei uns aus',inP:'Klassische Stühle, beleuchtete Spiegel und alles bereit für deinen Schnitt, im Zentrum von Palma.',
  rateP:'So bewerten uns unsere Kunden bei Google.',rateL:'Bewertungen lesen',rateW:'Bewertung schreiben',rateN2:'Warst du schon bei uns? Deine Bewertung hilft anderen, uns zu finden.',fReview:'Bewerte uns bei Google',
  bTitle:'Buche deinen Termin',bSub:'Ohne Anruf. Wähle Leistung, Tag und Uhrzeit und schick uns die Anfrage per WhatsApp.',
@@ -515,6 +518,7 @@ function render(){
   document.querySelectorAll('[data-t-alt]').forEach(e=>{e.alt=L[e.dataset.tAlt]});
   document.querySelectorAll('[data-t-label]').forEach(e=>e.setAttribute('aria-label',L[e.dataset.tLabel]));
   paintMode();
+  $('report').href=`https://wa.me/${PHONE}?text=${encodeURIComponent(L.reportMsg)}`;
   $('l-es').setAttribute('aria-pressed',lang==='es');$('l-en').setAttribute('aria-pressed',lang==='en');$('l-de').setAttribute('aria-pressed',lang==='de');
   $('track').innerHTML=L.svc.map(([n,d],i)=>`<article class="card"><button type="button" class="pic" data-i="${i}" aria-label="${esc(L.book)}: ${esc(n)}">${media(i)}<span class="go">${esc(L.book)}</span></button><div class="txt"><span class="n">${i+1} / 6</span><span class="grow"></span><h3>${esc(n)}</h3><p>${esc(d)}</p><button type="button" class="link" data-i="${i}">${esc(L.book)}</button></div></article>`).join('');
   // same six services as pages of a book: photo on the left, text on the right
