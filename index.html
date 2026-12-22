@@ -531,7 +531,7 @@ de:{skip:'Zum Inhalt springen',dark:'Dunkler Modus',light:'Heller Modus',nServic
  svc:[['Bart',''],['Schnitt und Bart',''],['Haarschnitt',''],['Kinderhaarschnitt','Bis 10 Jahre.'],['Farbe','Haare färben.'],['Komplett VIP','Haare, Bart, Augenbrauen und Massage.'],['A&A Luxus-Erlebnis','Premium-Service und Rundumpflege.']],
  msg:(s,d,t,b,n,c)=>`Hallo A&A Barbershop, ich möchte einen Termin (cita):\n• Servicio: ${s}\n• Día: ${d}\n• Hora: ${t}\n• Barbero: ${b}\n• Nombre: ${n}${c?`\n• Comentario: ${c}`:''}\nDanke!`}
 };
-const PHONE='34651161301',OPEN=10,CLOSE=21,CLOSE_SUN=19,STEP=30,DAYS=14;
+const PHONE='34651161301',OPEN=10,CLOSE=21,CLOSE_SUN=19,STEP=30,DAYS=14,CLOSED=['12-25','1-1'];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lang='es',st={svc:0,day:null,time:null,barber:'any'};
@@ -549,7 +549,7 @@ const BARBERS=['any','Nabil','Imad','Iman'];const bName=b=>b==='any'?T[lang].any
 let picked=null;try{const l=localStorage.getItem('aa-lang');if(l in T)picked=l}catch(e){}
 if(picked)lang=picked;else{const w=(navigator.languages||[navigator.language||'es']).map(x=>x.slice(0,2).toLowerCase()).map(x=>['ca','gl','eu'].includes(x)?'es':x);lang=w.find(x=>x in T)||'en'}
 const today=new Date();today.setHours(0,0,0,0);
-const dayList=[...Array(DAYS)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i);return d});
+const dayList=[...Array(DAYS+CLOSED.length)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i);return d}).filter(d=>!CLOSED.includes(`${d.getMonth()+1}-${d.getDate()}`)).slice(0,DAYS);
 function slotsFor(d){const out=[],now=new Date(),end=(d.getDay()===0?CLOSE_SUN:CLOSE)*60;for(let m=OPEN*60;m<=end-STEP;m+=STEP){const t=`${String(m/60|0).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;const dt=new Date(d);dt.setHours(m/60|0,m%60);out.push({t,past:dt<=now})}return out}
 
 window.AA={lang:()=>lang};
@@ -578,7 +578,7 @@ function render(){
   seen?.disconnect();document.querySelectorAll('#servicios video,#local video').forEach(v=>seen?.observe(v));
   fillSvc();
   $('imList').innerHTML=L.iman.map(([n,d],i)=>`<li><button type="button" data-i="${i+HERS}"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IMIC[i]}</svg><span><b>${esc(n)}</b>${d?`<small>${esc(d)}</small>`:''}</span><span class="bk">${esc(L.book)}</span></button></li>`).join('');
-  $('days').innerHTML=dayList.map((d,i)=>`<button type="button" data-d="${i}" aria-pressed="${st.day===i}" aria-label="${esc(L.days[d.getDay()])} ${d.getDate()}"><span>${i===0?L.today:L.dshort[d.getDay()]}</span><b>${d.getDate()}</b></button>`).join('');
+  $('days').innerHTML=dayList.map((d,i)=>`<button type="button" data-d="${i}" aria-pressed="${st.day===i}" aria-label="${esc(L.days[d.getDay()])} ${d.getDate()}"><span>${+d===+today?L.today:L.dshort[d.getDay()]}</span><b>${d.getDate()}</b></button>`).join('');
   $('barbers').innerHTML=BARBERS.map(b=>`<button type="button" data-b="${b}" aria-pressed="${(st.barber||'any')===b}">${esc(bName(b))}</button>`).join('');
   renderSlots();summary();
   document.dispatchEvent(new Event('aa:render'));
