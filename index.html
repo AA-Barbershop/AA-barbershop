@@ -6,7 +6,11 @@
 <meta name="page-kind" content="place">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="only light">
-<script>try{if(localStorage.getItem('aa-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<script>
+// follow the device's dark/light setting; a tap on the button wins until the device setting changes
+window.AAtheme=()=>{const s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';let t=s;try{const [pick,sys]=(localStorage.getItem('aa-theme-pick')||'').split('|');if(pick&&sys===s)t=pick}catch(e){}
+  if(t==='dark')document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;return s};AAtheme();
+</script>
 <title>A&amp;A Barbershop</title>
 <meta name="description" content="Barbería en Av. de Jaume III, 26, Palma. Cortes, degradados y barba. Pide tu cita por WhatsApp.">
 <style>
@@ -538,7 +542,8 @@ function fmtDay(i,g=lang){const d=dayList[i],L=T[g];return `${L.days[d.getDay()]
 function summary(){const L=T[lang],s=$('sum');if(st.day===null||!st.time){s.textContent=L.pick;s.className='sum';return}s.textContent=`${L.svc[$('service').value][0]} · ${fmtDay(st.day)} · ${st.time}${st.barber&&st.barber!=='any'?' · '+st.barber:''}`;s.className='sum ok'}
 function paintMode(){const d=document.documentElement.dataset.theme==='dark',m=$('mode');m.setAttribute('aria-pressed',d);m.setAttribute('aria-label',T[lang].dark);m.title=d?T[lang].light:T[lang].dark;
   document.querySelector('meta[name=theme-color]').content=d?'#0d0d0e':'#ffffff';document.querySelector('meta[name=color-scheme]').content=d?'dark':'only light'}
-$('mode').addEventListener('click',()=>{const r=document.documentElement,d=r.dataset.theme!=='dark';if(d)r.dataset.theme='dark';else delete r.dataset.theme;try{localStorage.setItem('aa-theme',d?'dark':'light')}catch(e){}paintMode()});
+$('mode').addEventListener('click',()=>{const r=document.documentElement,d=r.dataset.theme!=='dark';try{localStorage.setItem('aa-theme-pick',(d?'dark':'light')+'|'+(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}catch(e){}if(d)r.dataset.theme='dark';else delete r.dataset.theme;paintMode()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{AAtheme();paintMode()});
 const setLang=l=>{lang=l;try{localStorage.setItem('aa-lang',l)}catch(e){}render()};
 $('l-es').addEventListener('click',()=>setLang('es'));$('l-en').addEventListener('click',()=>setLang('en'));$('l-de').addEventListener('click',()=>setLang('de'));
 $('servicios').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;$('service').value=b.dataset.i;summary();$('reservar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});setTimeout(()=>$('service').focus({preventScroll:true}),600)});
