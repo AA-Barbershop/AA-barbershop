@@ -17,7 +17,7 @@ try{history.scrollRestoration='manual';if(performance.getEntriesByType('navigati
   addEventListener('load',()=>{if(!moved)scrollTo(0,0)})}}catch(e){}
 </script>
 <title>A&amp;A Barbershop</title>
-<meta name="description" content="Barbería en Av. de Jaume III, 26, Palma. Cortes, degradados y barba. Pide tu cita por WhatsApp.">
+<meta name="description" content="Barbería en Av. de Jaume III, 26, Palma. Corte de pelo, barba y color. Pide tu cita por WhatsApp.">
 <style>
 @font-face{font-family:"Familjen Grotesk";font-weight:400 700;font-style:normal;font-display:swap;src:url("fonts/familjen-grotesk/latin.woff2") format("woff2")}
 @font-face{font-family:"Instrument Sans";font-weight:400 700;font-style:normal;font-display:swap;src:url("fonts/instrument-sans/latin.woff2") format("woff2")}
@@ -163,7 +163,6 @@ html:not([data-theme=dark]) .lm-plate{box-shadow:0 5px 12px rgba(20,16,10,.26),0
   .card h3{font-size:34px}
   .card .pic{aspect-ratio:4/3}
   .card .pic img{object-position:50% 22%}
-  .card:nth-child(6) .pic img{object-position:50% 12%}
 }
 
 /* services: book (wide screens). Phones and reduced motion keep the grid */
@@ -195,6 +194,7 @@ html:not([data-theme=dark]) .lm-plate{box-shadow:0 5px 12px rgba(20,16,10,.26),0
 .flip .tx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(28px,3.6vw,56px)}
 .flip .tx h3{text-wrap:balance;font-size:clamp(34px,4vw,58px);margin-top:auto}
 .flip .tx p{color:var(--mute);font-size:clamp(17px,1.4vw,20px);margin:14px 0 28px;max-width:26ch}
+.flip .tx h3+.link{margin-top:26px}
 .flip .tx .link{background:none;border:0;border-bottom:1px solid currentColor;cursor:pointer;font-size:17px;color:inherit}
 .flip .tx .n{font:500 16px var(--body);color:var(--mute);margin-top:auto;align-self:flex-end}
 .flip .pg:focus-visible{outline-offset:-6px}
@@ -372,7 +372,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <section class="svc" id="servicios">
   <div class="wrap head">
     <h2 class="rv" data-t="sTitle">Lo que hacemos</h2>
-    <p class="rv" data-t="sSub">Nueve servicios. Elige uno y te lo dejamos marcado en la reserva. Precios en la barbería.</p>
+    <p class="rv" data-t="sSub">Siete servicios. Elige uno y te lo dejamos marcado en la reserva. Precios en la barbería.</p>
   </div>
   <div class="track" id="track"></div>
   <div class="stage">
@@ -481,7 +481,7 @@ es:{skip:'Saltar al contenido',dark:'Modo oscuro',light:'Modo claro',nServices:'
  ctaBook:'Pedir cita',call:'Llamar',vTitle:'Dónde estamos',vIn:'07012 Palma. En el edificio de HM Hotels, en pleno centro.',vDir:'Cómo llegar',vWa:'Escribir por WhatsApp',
  fHours:'Lunes a sábado',fSun:'Domingo',fSunV:'10:00 – 19:00',fHoursV:'10:00 – 21:00',fPhone:'Teléfono',fAcc:'Acceso',fAccV:'Entrada accesible en silla de ruedas',fRate:'4,9 de valoración',
  hNote:'En festivos el horario puede cambiar: pregúntanos por WhatsApp.',
- sTitle:'Lo que hacemos',sSub:'Nueve servicios. Elige uno y te lo dejamos marcado en la reserva. Precios en la barbería.',book:'Reservar este',imT:'Con Iman',imP:'Cejas, color, limpieza facial y tratamientos para el pelo. Elige uno y te lo dejamos marcado en la reserva.',gShop:'Barbería',iman:[['Cejas',''],['Cejas y color',''],['Limpieza facial',''],['Corte',''],['Lavar y secar',''],['Color',''],['Keratina','Tratamientos para el pelo']],report:'Avisar de un problema en la web',reportMsg:'Hola, he encontrado un problema en la web: ',pgPrev:'Página anterior',pgNext:'Página siguiente',
+ sTitle:'Lo que hacemos',sSub:'Siete servicios. Elige uno y te lo dejamos marcado en la reserva. Precios en la barbería.',book:'Reservar este',imT:'Con Iman',imP:'Cejas, color, limpieza facial y tratamientos para el pelo. Elige uno y te lo dejamos marcado en la reserva.',gShop:'Barbería',iman:[['Cejas',''],['Cejas y color',''],['Limpieza facial',''],['Corte',''],['Lavar y secar',''],['Color',''],['Keratina','Tratamientos para el pelo']],report:'Avisar de un problema en la web',reportMsg:'Hola, he encontrado un problema en la web: ',pgPrev:'Página anterior',pgNext:'Página siguiente',
  inT:'Así es por dentro',inP:'Sillones clásicos, espejos con luz y todo listo para tu corte, en el centro de Palma.',
  rateP:'La nota de nuestros clientes en Google.',rateL:'Leer las reseñas',rateW:'Escribir una reseña',rateN2:'¿Ya te has cortado con nosotros? Tu opinión ayuda a otros clientes a encontrarnos.',fReview:'Deja tu reseña en Google',
  bTitle:'Pide tu cita',bSub:'Sin llamadas. Elige servicio, día y hora, y envíanos la solicitud por WhatsApp.',
@@ -491,7 +491,7 @@ es:{skip:'Saltar al contenido',dark:'Modo oscuro',light:'Modo claro',nServices:'
  closeT:'Tu silla te espera.',igT:'Síguenos en Instagram',credits:'Fotos: @aa.barberstudio y @doctor_navs. La foto de corte infantil está creada con IA. Botón metálico: ThreeUI (MIT). Fuentes: Familjen Grotesk e Instrument Sans (OFL).',
  today:'Hoy',pick:'Elige día y hora para ver el resumen.',eDay:'Elige un día.',eTime:'Elige una hora.',eName:'Escribe tu nombre.',
  days:['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],dshort:['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],
- svc:[['Barba','Arreglo, perfilado con navaja y toalla caliente.'],['Corte y barba','Corte de pelo y arreglo de barba.'],['Corte de pelo','Tijera o máquina, lavado y peinado.'],['Degradado','Fade a tu medida, perfilado incluido.'],['Corte infantil','Para niños de hasta 10 años.'],['Diseño','Líneas y dibujos en el pelo.'],['Color (tinte)','Cambia o renueva tu color.'],['Completo VIP','Pelo, barba, cejas y masaje.'],['A&A Experiencia de Lujo','Servicios premium y cuidado total.']],
+ svc:[['Barba',''],['Corte y barba',''],['Corte de pelo',''],['Corte de pelo para niños','Hasta 10 años.'],['Color','Tinte.'],['Completo VIP','Pelo, barba, cejas y masaje.'],['A&A Experiencia de Lujo','Servicios premium y cuidado total.']],
  msg:(s,d,t,b,n,c)=>`Hola A&A Barbershop, quiero pedir cita:\n• Servicio: ${s}\n• Día: ${d}\n• Hora: ${t}\n• Barbero: ${b}\n• Nombre: ${n}${c?`\n• Comentario: ${c}`:''}\n¡Gracias!`},
 en:{skip:'Skip to content',dark:'Dark mode',light:'Light mode',nServices:'Services',nVisit:'Find us',nBook:'Book',
  heroAlt:'An A&A barber cutting a client\'s hair in the shop',shopAlt:'The front of A&A Barbershop on Av. de Jaume III',h1a:'The cut you ask for,',h1b:'on Jaume III.',
@@ -499,7 +499,7 @@ en:{skip:'Skip to content',dark:'Dark mode',light:'Light mode',nServices:'Servic
  ctaBook:'Book a cut',call:'Call',vTitle:'Find us',vIn:'07012 Palma. Inside the HM Hotels building, right in the centre.',vDir:'Get directions',vWa:'Message on WhatsApp',
  fHours:'Monday to Saturday',fSun:'Sunday',fSunV:'10 AM – 7 PM',fHoursV:'10 AM – 9 PM',fPhone:'Phone',fAcc:'Access',fAccV:'Wheelchair accessible entrance',fRate:'Rated 4.9',
  hNote:'Hours may change on holidays: ask us on WhatsApp.',
- sTitle:'What we do',sSub:'Nine services. Pick one and we fill it in on the booking form. Prices at the shop.',book:'Book this',imT:'With Iman',imP:'Brows, colour, facials and hair treatments. Pick one and we fill it in on the booking form.',gShop:'Barber shop',iman:[['Brows',''],['Brows and colour',''],['Facial cleansing',''],['Cut',''],['Wash and blow-dry',''],['Colour',''],['Keratin','Hair treatments']],report:'Report a problem with the site',reportMsg:'Hi, I found a problem on the website: ',pgPrev:'Previous page',pgNext:'Next page',
+ sTitle:'What we do',sSub:'Seven services. Pick one and we fill it in on the booking form. Prices at the shop.',book:'Book this',imT:'With Iman',imP:'Brows, colour, facials and hair treatments. Pick one and we fill it in on the booking form.',gShop:'Barber shop',iman:[['Brows',''],['Brows and colour',''],['Facial cleansing',''],['Cut',''],['Wash and blow-dry',''],['Colour',''],['Keratin','Hair treatments']],report:'Report a problem with the site',reportMsg:'Hi, I found a problem on the website: ',pgPrev:'Previous page',pgNext:'Next page',
  inT:'Inside the shop',inP:'Classic chairs, lit mirrors and everything ready for your cut, in central Palma.',
  rateP:'What our clients give us on Google.',rateL:'Read the reviews',rateW:'Write a review',rateN2:'Had a cut with us? Your review helps other people find us.',fReview:'Review us on Google',
  bTitle:'Book your cut',bSub:'No calls. Choose a service, day and time, and send us the request on WhatsApp.',
@@ -509,7 +509,7 @@ en:{skip:'Skip to content',dark:'Dark mode',light:'Light mode',nServices:'Servic
  closeT:'Your chair is waiting.',igT:'Follow us on Instagram',credits:'Photos: @aa.barberstudio and @doctor_navs. The kids cut photo is AI-generated. Metal button: ThreeUI (MIT). Fonts: Familjen Grotesk and Instrument Sans (OFL).',
  today:'Today',pick:'Pick a day and time to see your summary.',eDay:'Pick a day.',eTime:'Pick a time.',eName:'Enter your name.',
  days:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],dshort:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
- svc:[['Beard','Trim, razor line-up and hot towel.'],['Cut + beard','Haircut and beard trim.'],['Haircut','Scissors or clippers, wash and style.'],['Skin fade','A fade made to measure, line-up included.'],['Kids cut','For children up to 10.'],['Hair designs','Lines and patterns in the hair.'],['Hair colour (dye)','Change or refresh your colour.'],['Complete VIP','Hair, beard, brows and massage.'],['A&A Luxury Experience','Premium services and total care.']],
+ svc:[['Beard',''],['Cut and beard',''],['Haircut',''],['Kids haircut','Up to 10 years old.'],['Colour','Hair dye.'],['Complete VIP','Hair, beard, brows and massage.'],['A&A Luxury Experience','Premium services and total care.']],
  msg:(s,d,t,b,n,c)=>`Hi A&A Barbershop, I'd like to book:\n• Service: ${s}\n• Day: ${d}\n• Time: ${t}\n• Barber: ${b}\n• Name: ${n}${c?`\n• Note: ${c}`:''}\nThanks!`},
 de:{skip:'Zum Inhalt springen',dark:'Dunkler Modus',light:'Heller Modus',nServices:'Leistungen',nVisit:'So findest du uns',nBook:'Termin',
  heroAlt:'Ein Barber von A&A schneidet einem Kunden im Salon die Haare',shopAlt:'Die Fassade von A&A Barbershop in der Av. de Jaume III',h1a:'Dein Wunschschnitt,',h1b:'in der Jaume III.',
@@ -517,7 +517,7 @@ de:{skip:'Zum Inhalt springen',dark:'Dunkler Modus',light:'Heller Modus',nServic
  ctaBook:'Buchen',call:'Anrufen',vTitle:'So findest du uns',vIn:'07012 Palma. Im Gebäude von HM Hotels, mitten im Zentrum.',vDir:'Route anzeigen',vWa:'Per WhatsApp schreiben',
  fHours:'Montag bis Samstag',fSun:'Sonntag',fSunV:'10:00 – 19:00',fHoursV:'10:00 – 21:00',fPhone:'Telefon',fAcc:'Zugang',fAccV:'Rollstuhlgerechter Eingang',fRate:'Bewertung 4,9',
  hNote:'An Feiertagen können die Öffnungszeiten abweichen: Frag uns per WhatsApp.',
- sTitle:'Was wir machen',sSub:'Neun Leistungen. Wähle eine aus und wir tragen sie ins Buchungsformular ein. Preise im Salon.',book:'Jetzt buchen',imT:'Bei Iman',imP:'Augenbrauen, Farbe, Gesichtsreinigung und Haarbehandlungen. Wähle etwas aus und wir tragen es ins Buchungsformular ein.',gShop:'Barbershop',iman:[['Augenbrauen',''],['Augenbrauen und Farbe',''],['Gesichtsreinigung',''],['Schnitt',''],['Waschen und Föhnen',''],['Farbe',''],['Keratin','Haarbehandlungen']],report:'Problem mit der Website melden',reportMsg:'Hallo, ich habe ein Problem auf der Website gefunden (problema en la web): ',pgPrev:'Vorherige Seite',pgNext:'Nächste Seite',
+ sTitle:'Was wir machen',sSub:'Sieben Leistungen. Wähle eine aus und wir tragen sie ins Buchungsformular ein. Preise im Salon.',book:'Jetzt buchen',imT:'Bei Iman',imP:'Augenbrauen, Farbe, Gesichtsreinigung und Haarbehandlungen. Wähle etwas aus und wir tragen es ins Buchungsformular ein.',gShop:'Barbershop',iman:[['Augenbrauen',''],['Augenbrauen und Farbe',''],['Gesichtsreinigung',''],['Schnitt',''],['Waschen und Föhnen',''],['Farbe',''],['Keratin','Haarbehandlungen']],report:'Problem mit der Website melden',reportMsg:'Hallo, ich habe ein Problem auf der Website gefunden (problema en la web): ',pgPrev:'Vorherige Seite',pgNext:'Nächste Seite',
  inT:'So sieht es bei uns aus',inP:'Klassische Stühle, beleuchtete Spiegel und alles bereit für deinen Schnitt, im Zentrum von Palma.',
  rateP:'So bewerten uns unsere Kunden bei Google.',rateL:'Bewertungen lesen',rateW:'Bewertung schreiben',rateN2:'Warst du schon bei uns? Deine Bewertung hilft anderen, uns zu finden.',fReview:'Bewerte uns bei Google',
  bTitle:'Buche deinen Termin',bSub:'Ohne Anruf. Wähle Leistung, Tag und Uhrzeit und schick uns die Anfrage per WhatsApp.',
@@ -527,7 +527,7 @@ de:{skip:'Zum Inhalt springen',dark:'Dunkler Modus',light:'Heller Modus',nServic
  closeT:'Dein Stuhl wartet.',igT:'Folge uns auf Instagram',credits:'Fotos: @aa.barberstudio und @doctor_navs. Das Foto zum Kinderhaarschnitt wurde mit KI erstellt. Metall-Button: ThreeUI (MIT). Schriften: Familjen Grotesk und Instrument Sans (OFL).',
  today:'Heute',pick:'Wähle Tag und Uhrzeit, um die Übersicht zu sehen.',eDay:'Wähle einen Tag.',eTime:'Wähle eine Uhrzeit.',eName:'Gib deinen Namen ein.',
  days:['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'],dshort:['So','Mo','Di','Mi','Do','Fr','Sa'],
- svc:[['Bart','Trimmen, Konturen mit dem Messer und heißes Tuch.'],['Schnitt + Bart','Haarschnitt und Bartpflege.'],['Haarschnitt','Schere oder Maschine, Waschen und Stylen.'],['Fade','Übergang nach Maß, Konturen inklusive.'],['Kinderschnitt','Für Kinder bis 10 Jahre.'],['Haarmuster','Linien und Muster im Haar.'],['Haarfarbe','Neue Farbe oder Auffrischung.'],['Komplett VIP','Haare, Bart, Augenbrauen und Massage.'],['A&A Luxus-Erlebnis','Premium-Service und Rundumpflege.']],
+ svc:[['Bart',''],['Schnitt und Bart',''],['Haarschnitt',''],['Kinderhaarschnitt','Bis 10 Jahre.'],['Farbe','Haare färben.'],['Komplett VIP','Haare, Bart, Augenbrauen und Massage.'],['A&A Luxus-Erlebnis','Premium-Service und Rundumpflege.']],
  msg:(s,d,t,b,n,c)=>`Hallo A&A Barbershop, ich möchte einen Termin (cita):\n• Servicio: ${s}\n• Día: ${d}\n• Hora: ${t}\n• Barbero: ${b}\n• Nombre: ${n}${c?`\n• Comentario: ${c}`:''}\nDanke!`}
 };
 const PHONE='34651161301',OPEN=10,CLOSE=21,CLOSE_SUN=19,STEP=30,DAYS=14;
@@ -553,7 +553,7 @@ function slotsFor(d){const out=[],now=new Date(),end=(d.getDay()===0?CLOSE_SUN:C
 
 window.AA={lang:()=>lang};
 // the haircut page plays a short silent clip of a real cut; the rest are photos
-const media=i=>i===2?'<video src="img/corte-reel.mp4" poster="img/corte-reel.webp" muted loop playsinline preload="none" width="720" height="720" aria-hidden="true" tabindex="-1"></video>':`<img src="img/${['barba','corte-barba','','r1','infantil-ia','detalle','color','corte-ancho','lujo'][i]}.webp" alt="" loading="lazy" width="960" height="960">`;
+const media=i=>i===2?'<video src="img/corte-reel.mp4" poster="img/corte-reel.webp" muted loop playsinline preload="none" width="720" height="720" aria-hidden="true" tabindex="-1"></video>':`<img src="img/${['barba','corte-barba','','infantil-ia','color','corte-ancho','lujo'][i]}.webp" alt="" loading="lazy" width="960" height="960">`;
 const seen='IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.muted=true;v.play().catch(()=>{})}else v.pause()}),{threshold:.2}):null;
 function render(){
   const L=T[lang];
@@ -564,7 +564,7 @@ function render(){
   paintMode();
   $('report').href=`https://wa.me/${PHONE}?text=${encodeURIComponent(L.reportMsg)}`;
   $('l-es').setAttribute('aria-pressed',lang==='es');$('l-en').setAttribute('aria-pressed',lang==='en');$('l-de').setAttribute('aria-pressed',lang==='de');
-  $('track').innerHTML=L.svc.map(([n,d],i)=>`<article class="card"><button type="button" class="pic" data-i="${i}" aria-label="${esc(L.book)}: ${esc(n)}">${media(i)}<span class="go">${esc(L.book)}</span></button><div class="txt"><span class="n">${i+1} / ${HERS}</span><span class="grow"></span><h3>${esc(n)}</h3><p>${esc(d)}</p><button type="button" class="link" data-i="${i}">${esc(L.book)}</button></div></article>`).join('');
+  $('track').innerHTML=L.svc.map(([n,d],i)=>`<article class="card"><button type="button" class="pic" data-i="${i}" aria-label="${esc(L.book)}: ${esc(n)}">${media(i)}<span class="go">${esc(L.book)}</span></button><div class="txt"><span class="n">${i+1} / ${HERS}</span><span class="grow"></span><h3>${esc(n)}</h3>${d?`<p>${esc(d)}</p>`:''}<button type="button" class="link" data-i="${i}">${esc(L.book)}</button></div></article>`).join('');
   // same six services as pages of a book: photo on the left, text on the right
   if(!$('book').firstChild){
     const L_='<div class="face l"><div class="sl" data-l="#"></div><i class="sh"></i></div>',R_='<div class="face r"><div class="sl" data-r="#"></div><i class="sh"></i></div>';
@@ -572,7 +572,7 @@ function render(){
   }
   L.svc.forEach(([n,d],i)=>{
     document.querySelector(`#book [data-l="${i}"]`).innerHTML=`<button type="button" class="pg" data-i="${i}" aria-label="${esc(L.book)}: ${esc(n)}">${media(i)}</button>`;
-    document.querySelector(`#book [data-r="${i}"]`).innerHTML=`<div class="tx"><h3>${esc(n)}</h3><p>${esc(d)}</p><button type="button" class="link" data-i="${i}">${esc(L.book)}</button><span class="n">${i+1} / ${HERS}</span></div>`;
+    document.querySelector(`#book [data-r="${i}"]`).innerHTML=`<div class="tx"><h3>${esc(n)}</h3>${d?`<p>${esc(d)}</p>`:''}<button type="button" class="link" data-i="${i}">${esc(L.book)}</button><span class="n">${i+1} / ${HERS}</span></div>`;
   });
   seen?.disconnect();document.querySelectorAll('#servicios video,#local video').forEach(v=>seen?.observe(v));
   fillSvc();
@@ -1449,7 +1449,7 @@ mm.add({motion:'(prefers-reduced-motion: no-preference)',calm:'(prefers-reduced-
         gsap.to(l,{rotationY:to,duration:.85,ease:'power2.inOut',overwrite:true,delay:Math.max(0,fwd?j-from:from-1-j)*.09,onUpdate:order,onComplete:order})});
       prev.disabled=k===0;next.disabled=k===last;
     };
-    const pin=ScrollTrigger.create({trigger:sec,start:'top top',end:'+=360%',pin:true,invalidateOnRefresh:true,onUpdate:s=>show(Math.round(s.progress*last)),onRefresh:s=>show(Math.round(s.progress*last))});
+    const pin=ScrollTrigger.create({trigger:sec,start:'top top',end:'+=280%',pin:true,invalidateOnRefresh:true,onUpdate:s=>show(Math.round(s.progress*last)),onRefresh:s=>show(Math.round(s.progress*last))});
     const go=d=>{const k=Math.min(last,Math.max(0,at+d));if(k!==at)scrollTo({top:Math.round(pin.start+(pin.end-pin.start)*k/last),behavior:'instant'})};
     const book=document.getElementById('book'),ac=new AbortController(),o={signal:ac.signal};
     prev.disabled=true;next.disabled=false;
