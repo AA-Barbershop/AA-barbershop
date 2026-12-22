@@ -112,11 +112,11 @@ section{position:relative}
 @media (max-width:860px){.visit .shop{aspect-ratio:4/3}}
 @media (max-width:860px){.visit .grid{grid-template-columns:1fr}}
 
-/* services: horizontal */
+/* services: grid */
 .svc{background:var(--bg2);overflow:clip}
 .svc .head{padding-top:clamp(88px,12vw,150px)}
-.track{display:flex;gap:clamp(16px,2vw,28px);padding-inline:max(24px,(100vw - 1280px) / 2);padding-bottom:clamp(88px,10vw,140px);width:max-content}
-.card{width:min(78vw,940px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:end}
+.track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(48px,5vw,72px) clamp(20px,2.4vw,32px);padding-inline:max(24px,(100vw - 1280px) / 2);padding-bottom:clamp(88px,10vw,140px)}
+.card{display:flex;flex-direction:column;gap:20px}
 .card .pic{aspect-ratio:1;border-radius:var(--r);overflow:hidden;background:#222;border:0;padding:0;display:block;width:100%;position:relative;cursor:pointer}
 .card .pic .go{position:absolute;left:16px;bottom:16px;background:#fff;color:#131313;font-weight:600;font-size:15px;padding:10px 16px;border-radius:999px;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
 .card .pic::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .3s}
@@ -124,21 +124,50 @@ section{position:relative}
 .card .pic:hover .go,.card .pic:focus-visible .go{opacity:1;transform:none}
 .card .pic .go{z-index:1}
 @media (hover:none){.card .pic .go{opacity:1;transform:none}}
-.card .pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
-.card h3{font-size:clamp(34px,4vw,56px)}
-.card p{color:var(--mute);margin:14px 0 22px;max-width:30ch;font-size:17px}
-.card .n{font:500 16px var(--body);color:var(--mute);margin-bottom:auto}
-.card .txt{display:flex;flex-direction:column;height:100%;padding-bottom:8px}
-.card .txt .grow{flex:1}
-.card button.link{background:none;border:0;border-bottom:1px solid currentColor;cursor:pointer;align-self:start;font-size:17px}
+.card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){.card .pic:hover img{transform:scale(1.04)}}
+.card h3{font-size:clamp(28px,2.6vw,36px)}
+.card p{color:var(--mute);margin:10px 0 18px;max-width:30ch;font-size:17px}
+.card .n,.card .txt .grow{display:none}
+.card .txt{display:flex;flex-direction:column;flex:1}
+.card button.link{background:none;border:0;border-bottom:1px solid currentColor;cursor:pointer;align-self:start;margin-top:auto;font-size:17px}
 .svc .note{color:var(--mute);margin-top:-8px;padding-bottom:0}
 @media (max-width:860px){
-  .track{flex-direction:column;width:auto;padding-inline:24px}
-  .card{width:100%;grid-template-columns:1fr;gap:18px}
+  .track{grid-template-columns:1fr;padding-inline:24px}
+  .card{gap:18px}
+  .card h3{font-size:34px}
   .card .pic{aspect-ratio:4/3}
   .card .pic img{object-position:50% 22%}
   .card:nth-child(6) .pic img{object-position:50% 12%}
 }
+
+/* services: book (wide screens). Phones and reduced motion keep the grid */
+.book{display:none}
+.svc.is-book{height:100svh;display:flex;flex-direction:column}
+.svc.is-book .track{display:none}
+.svc.is-book .head{padding-top:clamp(28px,5svh,56px);margin-bottom:0;box-sizing:border-box;align-self:center;width:var(--wrap)}
+.svc.is-book .head h2{font-size:clamp(34px,3.6vw,52px)}
+.svc.is-book .book{--h:min(66svh,41vw,680px);display:block;position:relative;height:var(--h);width:calc(var(--h)*1.76);margin:auto;perspective:2400px;perspective-origin:50% 40%}
+.book::before{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:0 40px 80px -30px rgba(40,30,20,.42),0 6px 18px rgba(40,30,20,.10)}
+.leaf,.base{position:absolute;top:0;width:50%;height:100%}
+.leaf{left:50%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
+.base.l{left:0}.base.r{left:50%}
+.face{position:absolute;inset:0;overflow:hidden;background:var(--page);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.book{--page:#fffdf9;--gut:rgba(50,38,24,.20)}html[data-theme=dark] .book{--page:#222120;--gut:rgba(0,0,0,.5)}
+.face.r{border-radius:0 14px 14px 0}.face.l{border-radius:14px 0 0 14px}
+.leaf .face.l{transform:rotateY(180deg)}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none}
+.face.r::after{background:linear-gradient(90deg,var(--gut),transparent 13%)}
+.face.l::after{background:linear-gradient(270deg,var(--gut),transparent 13%)}
+.face .sh{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:2}
+.book .pg{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer;color:inherit}
+.book .pg img{width:100%;height:100%;object-fit:cover;display:block}
+.book .tx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;padding:clamp(28px,3.6vw,56px)}
+.book .tx h3{font-size:clamp(34px,4vw,58px);margin-top:auto}
+.book .tx p{color:var(--mute);font-size:clamp(17px,1.4vw,20px);margin:14px 0 28px;max-width:26ch}
+.book .tx .link{background:none;border:0;border-bottom:1px solid currentColor;cursor:pointer;font-size:17px;color:inherit}
+.book .tx .n{font:500 16px var(--body);color:var(--mute);margin-top:auto;align-self:flex-end}
+.book .pg:focus-visible{outline-offset:-6px}
 
 /* chair 3D */
 .chair{height:100svh;overflow:clip}
@@ -304,6 +333,7 @@ footer .fig{display:inline-flex;align-items:center;gap:6px}footer .fig .ig{width
     <p class="rv" data-t="sSub">Seis servicios. Elige uno y te lo dejamos marcado en la reserva. Precios en la barbería.</p>
   </div>
   <div class="track" id="track"></div>
+  <div class="book" id="book"></div>
 </section>
 
 <section class="chair" id="silla" aria-label="La silla">
@@ -444,6 +474,15 @@ function render(){
   paintMode();
   $('l-es').setAttribute('aria-pressed',lang==='es');$('l-en').setAttribute('aria-pressed',lang==='en');
   $('track').innerHTML=L.svc.map(([n,d],i)=>`<article class="card"><button type="button" class="pic" data-i="${i}" aria-label="${esc(L.book)}: ${esc(n)}"><img src="img/${['corte-ancho','r1','barba','corte-barba','infantil-ia','detalle'][i]}.webp" alt="" loading="lazy" width="960" height="960"><span class="go">${esc(L.book)}</span></button><div class="txt"><span class="n">${i+1} / 6</span><span class="grow"></span><h3>${esc(n)}</h3><p>${esc(d)}</p><button type="button" class="link" data-i="${i}">${esc(L.book)}</button></div></article>`).join('');
+  // same six services as pages of a book: photo on the left, text on the right
+  if(!$('book').firstChild){
+    const L_='<div class="face l"><div class="sl" data-l="#"></div><i class="sh"></i></div>',R_='<div class="face r"><div class="sl" data-r="#"></div><i class="sh"></i></div>';
+    $('book').innerHTML='<div class="base l">'+L_.replace('#',0)+'</div><div class="base r">'+R_.replace('#',5)+'</div>'+[0,1,2,3,4].map(j=>'<div class="leaf">'+R_.replace('#',j)+L_.replace('#',j+1)+'</div>').join('');
+  }
+  L.svc.forEach(([n,d],i)=>{
+    document.querySelector(`#book [data-l="${i}"]`).innerHTML=`<button type="button" class="pg" data-i="${i}" aria-label="${esc(L.book)}: ${esc(n)}"><img src="${document.querySelectorAll('#track img')[i].getAttribute('src')}" alt="" loading="lazy" width="960" height="960"></button>`;
+    document.querySelector(`#book [data-r="${i}"]`).innerHTML=`<div class="tx"><h3>${esc(n)}</h3><p>${esc(d)}</p><button type="button" class="link" data-i="${i}">${esc(L.book)}</button><span class="n">${i+1} / 6</span></div>`;
+  });
   const sv=$('service'),cur=sv.value||String(st.svc);
   sv.innerHTML=L.svc.map(([n],i)=>`<option value="${i}">${esc(n)}</option>`).join('');sv.value=cur;
   $('days').innerHTML=dayList.map((d,i)=>`<button type="button" data-d="${i}" aria-pressed="${st.day===i}" aria-label="${esc(L.days[d.getDay()])} ${d.getDate()}"><span>${i===0?L.today:L.dshort[d.getDay()]}</span><b>${d.getDate()}</b></button>`).join('');
@@ -462,7 +501,7 @@ function paintMode(){const d=document.documentElement.dataset.theme==='dark',m=$
 $('mode').addEventListener('click',()=>{const r=document.documentElement,d=r.dataset.theme!=='dark';if(d)r.dataset.theme='dark';else delete r.dataset.theme;try{localStorage.setItem('aa-theme',d?'dark':'light')}catch(e){}paintMode()});
 const setLang=l=>{lang=l;try{localStorage.setItem('aa-lang',l)}catch(e){}render()};
 $('l-es').addEventListener('click',()=>setLang('es'));$('l-en').addEventListener('click',()=>setLang('en'));
-$('track').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;$('service').value=b.dataset.i;summary();$('reservar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});setTimeout(()=>$('service').focus({preventScroll:true}),600)});
+$('servicios').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;$('service').value=b.dataset.i;summary();$('reservar').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});setTimeout(()=>$('service').focus({preventScroll:true}),600)});
 $('service').addEventListener('change',summary);
 $('barbers').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.barber=b.dataset.b;$('barbers').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));summary();$('done').classList.remove('on')});
 $('days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.day=+b.dataset.d;st.time=null;$('days').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderSlots();summary();$('done').classList.remove('on')});
@@ -1276,8 +1315,8 @@ document.documentElement.classList.add('gs');
 const mm=gsap.matchMedia();
 const chair=window.AAchair={p:0};
 
-mm.add({motion:'(prefers-reduced-motion: no-preference)',calm:'(prefers-reduced-motion: reduce)',wide:'(min-width: 861px)'},ctx=>{
-  const {motion,wide}=ctx.conditions;
+mm.add({motion:'(prefers-reduced-motion: no-preference)',calm:'(prefers-reduced-motion: reduce)',wide:'(min-width: 861px)',tall:'(min-height: 560px)'},ctx=>{
+  const {motion,wide,tall}=ctx.conditions;
   const rv=gsap.utils.toArray('.rv');
   if(!motion){
     gsap.set(rv,{opacity:1});
@@ -1296,18 +1335,28 @@ mm.add({motion:'(prefers-reduced-motion: no-preference)',calm:'(prefers-reduced-
   ScrollTrigger.batch(rv.filter(e=>!e.closest('.hero')),{start:'top 88%',once:true,
     onEnter:b=>gsap.fromTo(b,{opacity:0,y:36},{opacity:1,y:0,duration:.9,ease:'power3.out',stagger:.08})});
 
-  // services: horizontal pinned on wide screens
-  const setupSvc=()=>{
-    const track=document.getElementById('track');
-    if(wide){
-      const dist=()=>track.scrollWidth-innerWidth;
-      const tw=gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#servicios',start:'top top',end:()=>'+='+dist(),pin:true,scrub:.6,invalidateOnRefresh:true}});
-      gsap.utils.toArray('#track .pic img').forEach(img=>gsap.fromTo(img,{xPercent:-6},{xPercent:6,ease:'none',scrollTrigger:{trigger:img,containerAnimation:tw,start:'left right',end:'right left',scrub:true}}));
-    }else{
-      gsap.utils.toArray('#track .card').forEach(c=>gsap.fromTo(c,{opacity:0,y:40},{opacity:1,y:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 85%',once:true}}));
-    }
-  };
-  setupSvc();
+  // services: on wide screens the section holds still and each scroll turns a page
+  let unbook=()=>{};
+  if(wide&&tall){
+    const sec=document.getElementById('servicios'),leaves=gsap.utils.toArray('#book .leaf');
+    const slots=[...document.querySelectorAll('#book .sl')];
+    sec.classList.add('is-book');
+    const order=()=>{
+      let open=0;
+      leaves.forEach((l,j)=>{const a=-gsap.getProperty(l,'rotationY');if(a>90)open=j+1;l.style.zIndex=a>90?j+1:10-j;
+        const s=Math.sin(Math.min(180,Math.max(0,a))*Math.PI/180)*.2;l.querySelectorAll('.sh').forEach(x=>x.style.opacity=s)});
+      slots.forEach(s=>{s.inert=+(s.dataset.l??s.dataset.r)!==open});
+    };
+    gsap.set(leaves,{rotationY:0});
+    const tl=gsap.timeline({defaults:{ease:'power1.inOut',duration:1},onUpdate:order,scrollTrigger:{trigger:sec,start:'top top',end:'+=380%',pin:true,scrub:.7,invalidateOnRefresh:true}});
+    tl.to({},{duration:.35});
+    leaves.forEach(l=>tl.to(l,{rotationY:-180}).to({},{duration:.45}));
+    order();
+    unbook=()=>{sec.classList.remove('is-book')};
+  }else{
+    // services: cards fade in as they are reached, normal downward scroll
+    gsap.utils.toArray('#track .card').forEach((c,i)=>gsap.fromTo(c,{opacity:0,y:40},{opacity:1,y:0,duration:.8,delay:wide?(i%3)*.1:0,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 85%',once:true}}));
+  }
 
   // chair: pinned, scroll turns the chair and swaps three lines
   const beats=gsap.utils.toArray('#beats p');
@@ -1322,7 +1371,7 @@ mm.add({motion:'(prefers-reduced-motion: no-preference)',calm:'(prefers-reduced-
   gsap.to(rn,{v:4.9,duration:1.4,ease:'power2.out',scrollTrigger:{trigger:'#google',start:'top 75%',once:true},
     onUpdate:()=>{document.getElementById('rateN').textContent=window.AA.lang()==='es'?rn.v.toFixed(1).replace('.',','):rn.v.toFixed(1)}});
 
-  return ()=>{};
+  return ()=>unbook();
 });
 document.addEventListener('aa:render',()=>{
   const r=document.getElementById('rateN');if(r)r.textContent=window.AA.lang()==='es'?'4,9':'4.9';
