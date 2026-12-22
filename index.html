@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="page-kind" content="place">
 <meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="only light">
 <script>try{if(localStorage.getItem('aa-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <title>A&amp;A Barbershop</title>
 <meta name="description" content="Barbería en Av. de Jaume III, 26, Palma. Cortes, degradados y barba. Pide tu cita por WhatsApp.">
@@ -15,11 +16,11 @@
   --bg:#ffffff;--bg2:#f4f3f0;--ink:#131313;--mute:#5f5b54;--line:rgba(19,19,19,.12);--line2:rgba(19,19,19,.28);
   --acc:#9b5a28;--acc-ink:#ffffff;--nav:rgba(255,255,255,.86);--err:#b42318;
   --card1:#ffffff;--card2:#f1efeb;--shadow:rgba(30,22,14,.14);
-  color-scheme:light;
+  color-scheme:only light;--hrgb:255,255,255;--hsub:#3b3833;
   --disp:"Familjen Grotesk",system-ui,sans-serif;--body:"Instrument Sans",system-ui,sans-serif;
   --wrap:min(1280px,100% - 48px);--r:14px;
 }
-html[data-theme=dark]{--bg:#0d0d0e;--bg2:#161615;--ink:#efede8;--mute:#a29e95;--line:rgba(239,237,232,.14);--line2:rgba(239,237,232,.28);
+html[data-theme=dark]{--hrgb:13,13,14;--hsub:#d6d3cc;--bg:#0d0d0e;--bg2:#161615;--ink:#efede8;--mute:#a29e95;--line:rgba(239,237,232,.14);--line2:rgba(239,237,232,.28);
   --acc:#c58a52;--acc-ink:#140d07;--nav:rgba(13,13,14,.82);--err:#ff8f7a;--card1:#1d1c1a;--card2:#121211;--shadow:rgba(0,0,0,.55);color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
 html{transition:background-color .35s,color .35s}
@@ -46,7 +47,7 @@ section{position:relative}
 .nav{position:fixed;inset:0 0 auto;z-index:40;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s}
 .nav .wrap{display:flex;align-items:center;gap:28px;height:72px}
 .nav{color:var(--ink)}
-.nav:not(.solid){--ink:#efede8;--mute:#cfcbc3;--line:rgba(255,255,255,.34);--bg:#0d0d0e}
+html[data-theme=dark] .nav:not(.solid){--ink:#efede8;--mute:#cfcbc3;--line:rgba(255,255,255,.34);--bg:#0d0d0e}
 .nav.solid{background:var(--nav);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav.away{transform:translateY(-100%)}
 .brand{font-family:var(--disp);font-weight:700;font-size:21px;letter-spacing:-.03em;text-decoration:none;margin-right:auto;display:block;flex:none}
@@ -80,26 +81,37 @@ section{position:relative}
 .lm.nogl .lm-plate,.no-js .lm-plate{background:linear-gradient(180deg,#f4f4f2,#9a9b9e 48%,#5c5d60 52%,#d7d8da);box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(0,0,0,.6)}
 .lm.nogl .lm-btn{color:#101012}
 
+html:not([data-theme=dark]) .lm-plate{box-shadow:0 5px 12px rgba(20,16,10,.26),0 14px 30px rgba(20,16,10,.16)}
+
 /* hero */
-.hero{color:#efede8;min-height:100svh;display:grid;align-items:end;overflow:clip;isolation:isolate}
+.hero{color:var(--ink);min-height:100svh;display:grid;align-items:end;overflow:clip;isolation:isolate}
 .hero picture,.hero .ph{position:absolute;inset:0;z-index:-1}
 .hero img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;transform-origin:60% 40%}
-.hero .ph::after{content:"";position:absolute;inset:auto 0 0;height:70%;background:linear-gradient(to top,rgba(13,13,14,.96),rgba(13,13,14,.7) 45%,rgba(13,13,14,0))}
-.hero{background:#0d0d0e}
+.hero .ph::after{content:"";position:absolute;inset:auto 0 0;height:70%;background:linear-gradient(to top,rgba(var(--hrgb),.96),rgba(var(--hrgb),.7) 45%,rgba(var(--hrgb),0))}
+.hero{background:rgb(var(--hrgb))}
 .hero .ph{overflow:clip}
-.hero .ph::before{content:"";position:absolute;inset:0 0 auto;height:170px;z-index:1;background:linear-gradient(to bottom,rgba(13,13,14,.82),rgba(13,13,14,0))}
+.hero .ph::before{content:"";position:absolute;inset:0 0 auto;height:170px;z-index:1;background:linear-gradient(to bottom,rgba(var(--hrgb),.82),rgba(var(--hrgb),0))}
 @media (min-width:861px){
   .hero .ph{left:36%}
-  .hero .ph::after{inset:0;height:auto;background:linear-gradient(to right,#0d0d0e,rgba(13,13,14,.35) 30%,rgba(13,13,14,0) 55%),linear-gradient(to top,rgba(13,13,14,.7),rgba(13,13,14,0) 40%)}
+  .hero .ph::after{inset:0;height:auto;background:linear-gradient(to right,rgb(var(--hrgb)),rgba(var(--hrgb),.35) 30%,rgba(var(--hrgb),0) 55%),linear-gradient(to top,rgba(var(--hrgb),.7),rgba(var(--hrgb),0) 40%)}
 }
 .hero .wrap{padding-bottom:clamp(40px,7vh,80px);padding-top:120px}
 .hero h1{font-size:clamp(46px,7vw,108px);max-width:none;letter-spacing:-.045em;line-height:.9}
 .hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
 .hero h1 .l>span{display:inline-block}
-.hero .sub{margin-top:22px;font-size:clamp(17px,1.5vw,20px);max-width:44ch;color:#d6d3cc}
+.hero .sub{margin-top:22px;font-size:clamp(17px,1.5vw,20px);max-width:44ch;color:var(--hsub)}
 .acts{display:flex;align-items:center;gap:30px;flex-wrap:wrap;margin-top:34px}
 .acts .link{font-size:17px}
 .igl .ig{width:19px;height:19px}
+.ico{width:20px;height:20px;flex:none}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:999px;border:1px solid var(--line2);font-weight:600;font-size:17px;text-decoration:none;transition:border-color .25s,filter .25s}
+.pill:hover{border-color:var(--ink)}
+.pill.green{background:#25d366;border-color:#25d366;color:#06240f}.pill.green:hover{filter:brightness(.94)}
+.pill .ico{width:22px;height:22px}
+.visit .acts{gap:14px}
+@media(max-width:480px){.visit .pill{width:100%}}
+
+@media (max-width:860px){html:not([data-theme=dark]) .hero .ph::after{height:80%;background:linear-gradient(to top,#fff 52%,rgba(255,255,255,.86) 66%,rgba(255,255,255,0))}html:not([data-theme=dark]) .hero img{object-position:50% 0;height:74%}}
 
 /* visit */
 .visit .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,6vw,96px);align-items:start}
@@ -149,7 +161,12 @@ section{position:relative}
 .svc.is-book .track{display:none}
 .svc.is-book .head{padding-top:clamp(28px,5svh,56px);margin-bottom:0;box-sizing:border-box;align-self:center;width:var(--wrap)}
 .svc.is-book .head h2{font-size:clamp(34px,3.6vw,52px)}
-.svc.is-book .flip{--h:min(68svh,50vw,800px);display:block;position:relative;height:var(--h);width:min(93vw,calc(var(--h)*2.75));margin:auto;perspective:3800px;perspective-origin:50% 40%}
+.stage{display:none}
+.svc.is-book .stage{--h:min(68svh,50vw,800px);display:block;position:relative;height:var(--h);width:min(93vw,calc(var(--h)*2.75));margin:auto}
+.turn{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;cursor:pointer;z-index:30;box-shadow:0 8px 22px rgba(20,16,10,.28);transition:opacity .25s,transform .25s}
+.turn svg{width:26px;height:26px}.turn.prev{left:18px;background:#fff;color:#131313}.turn.next{right:18px}
+.turn:hover{transform:scale(1.07)}.turn:disabled{opacity:0;pointer-events:none}
+.svc.is-book .flip{display:block;position:absolute;inset:0;isolation:isolate;touch-action:pan-y;user-select:none;-webkit-user-select:none;perspective:3800px;perspective-origin:50% 40%}
 .flip::before{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:0 40px 80px -30px rgba(40,30,20,.42),0 6px 18px rgba(40,30,20,.10)}
 .leaf,.base{position:absolute;top:0;width:50%;height:100%}
 .leaf{left:50%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
@@ -227,7 +244,7 @@ select:focus,input:focus,textarea:focus{border-color:var(--acc);outline:none}
 @media (max-width:600px){.two{grid-template-columns:1fr}}
 .sum{padding:18px 20px;border-radius:12px;border:1px dashed var(--line);color:var(--mute)}
 .sum.ok{border-style:solid;border-color:var(--acc);color:var(--ink)}
-.send{justify-self:start;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:16px 28px;font-weight:600;font-size:17px;cursor:pointer;min-height:54px}
+.send{justify-self:start;display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:16px 28px;font-weight:600;font-size:17px;cursor:pointer;min-height:54px}
 .send:hover{opacity:.86}
 .err{color:var(--err);min-height:1.5em}
 .done{display:none;padding:22px;border-radius:14px;background:var(--bg2);border:1px solid var(--line);gap:14px}
@@ -294,7 +311,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     <p class="sub rv" data-t="sub">Barbería en Av. de Jaume III, 26, en el centro de Palma. 4,9 en Google. Elige tu hora y reserva por WhatsApp.</p>
     <div class="acts rv" id="heroActs">
       <div class="lm" data-lm><div class="lm-plate" aria-hidden="true"></div><canvas aria-hidden="true"></canvas><a class="lm-btn" href="#reservar" data-t="ctaBook">Pedir cita</a></div>
-      <a class="link" href="tel:+34651161301"><span data-t="call">Llamar</span>&nbsp;651 16 13 01</a>
+      <a class="link" href="tel:+34651161301"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.200 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.700c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg><span data-t="call">Llamar</span>&nbsp;651 16 13 01</a>
       <a href="https://www.instagram.com/aa.barberstudio/" target="_blank" rel="noopener" class="link igl"><svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
     </div>
   </div>
@@ -307,8 +324,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       <h2 class="rv" data-t="vTitle">Dónde estamos</h2>
       <p class="addr rv" style="margin-top:36px">Av. de Jaume III, 26<small data-t="vIn">07012 Palma. En el edificio de HM Hotels, en pleno centro.</small></p>
       <div class="acts rv">
-        <a class="link" href="https://www.google.com/maps/dir/?api=1&amp;destination=A%26A%20barbershop%2C%20Av.%20de%20Jaume%20III%2C%2026%2C%2007012%20Palma&amp;destination_place_id=ChIJZ4VxQQCTlxIRvbGxU1HckbA" target="_blank" rel="noopener" data-t="vDir">Cómo llegar</a>
-        <a class="link" href="https://wa.me/34651161301" target="_blank" rel="noopener" data-t="vWa">Escribir por WhatsApp</a>
+        <a class="pill" href="https://www.google.com/maps/dir/?api=1&amp;destination=A%26A%20barbershop%2C%20Av.%20de%20Jaume%20III%2C%2026%2C%2007012%20Palma&amp;destination_place_id=ChIJZ4VxQQCTlxIRvbGxU1HckbA" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-t="vDir">Cómo llegar</span></a>
+        <a class="pill green" href="https://wa.me/34651161301" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span data-t="vWa">Escribir por WhatsApp</span></a>
       </div>
     </div>
     <ul class="rows rv">
@@ -328,7 +345,11 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     <p class="rv" data-t="sSub">Seis servicios. Elige uno y te lo dejamos marcado en la reserva. Precios en la barbería.</p>
   </div>
   <div class="track" id="track"></div>
-  <div class="flip" id="book"></div>
+  <div class="stage">
+    <div class="flip" id="book"></div>
+    <button type="button" class="turn prev" id="pgPrev" data-t-label="pgPrev" aria-label="Página anterior" aria-controls="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="turn next" id="pgNext" data-t-label="pgNext" aria-label="Página siguiente" aria-controls="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
 </section>
 
 <section class="inside pad" id="local">
@@ -378,9 +399,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
       </div>
       <p class="sum" id="sum" aria-live="polite"></p>
       <p class="err" id="err" role="alert"></p>
-      <button class="send" type="submit" data-t="send">Reservar por WhatsApp</button>
+      <button class="send" type="submit"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span data-t="send">Reservar por WhatsApp</span></button>
       <div class="done" id="done">
-        <a class="wa" id="wa" href="#" target="_blank" rel="noopener" data-t="openWa">Abrir WhatsApp y enviar</a>
+        <a class="wa" id="wa" href="#" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span data-t="openWa">Abrir WhatsApp y enviar</span></a>
         <p><span data-t="doneNote">El mensaje no se envía hasta que pulses enviar en WhatsApp. Si no se abre, escríbenos al</span> 651 16 13 01.</p>
       </div>
     </form>
@@ -392,7 +413,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     <h2 class="rv" data-t="closeT">Tu silla te espera.</h2>
     <div class="acts rv">
       <div class="lm" data-lm><div class="lm-plate" aria-hidden="true"></div><canvas aria-hidden="true"></canvas><a class="lm-btn" href="#reservar" data-t="ctaBook">Pedir cita</a></div>
-      <a class="link" href="https://maps.app.goo.gl/jytePEFtJwNX3E5J9" target="_blank" rel="noopener">Av. de Jaume III, 26</a>
+      <a class="link" href="https://maps.app.goo.gl/jytePEFtJwNX3E5J9" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Av. de Jaume III, 26</a>
     </div>
     <a class="insta rv" href="https://www.instagram.com/aa.barberstudio/" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span><b data-t="igT">Síguenos en Instagram</b><small>@aa.barberstudio</small></span></a>
   </div>
@@ -419,7 +440,7 @@ es:{skip:'Saltar al contenido',dark:'Modo oscuro',light:'Modo claro',nServices:'
  ctaBook:'Pedir cita',call:'Llamar',vTitle:'Dónde estamos',vIn:'07012 Palma. En el edificio de HM Hotels, en pleno centro.',vDir:'Cómo llegar',vWa:'Escribir por WhatsApp',
  fHours:'Horario',fHoursV:'10:00 – 21:00',fPhone:'Teléfono',fAcc:'Acceso',fAccV:'Entrada accesible en silla de ruedas',fRate:'4,9 de valoración',
  hNote:'Horario según Google. En festivos puede cambiar: pregúntanos por WhatsApp.',
- sTitle:'Lo que hacemos',sSub:'Seis servicios. Elige uno y te lo dejamos marcado en la reserva. Precios en la barbería.',book:'Reservar este',
+ sTitle:'Lo que hacemos',sSub:'Seis servicios. Elige uno y te lo dejamos marcado en la reserva. Precios en la barbería.',book:'Reservar este',pgPrev:'Página anterior',pgNext:'Página siguiente',
  inT:'Así es por dentro',inP:'Sillones clásicos, espejos con luz y todo listo para tu corte, en el centro de Palma.',
  rateP:'La nota de nuestros clientes en Google.',rateL:'Leer las reseñas',rateW:'Escribir una reseña',rateN2:'¿Ya te has cortado con nosotros? Tu opinión ayuda a otros clientes a encontrarnos.',fReview:'Deja tu reseña en Google',
  bTitle:'Pide tu cita',bSub:'Sin llamadas. Elige servicio, día y hora, y envíanos la solicitud por WhatsApp.',
@@ -437,7 +458,7 @@ en:{skip:'Skip to content',dark:'Dark mode',light:'Light mode',nServices:'Servic
  ctaBook:'Book a cut',call:'Call',vTitle:'Find us',vIn:'07012 Palma. Inside the HM Hotels building, right in the centre.',vDir:'Get directions',vWa:'Message on WhatsApp',
  fHours:'Hours',fHoursV:'10 AM – 9 PM',fPhone:'Phone',fAcc:'Access',fAccV:'Wheelchair accessible entrance',fRate:'Rated 4.9',
  hNote:'Hours as listed on Google. They may change on holidays: ask us on WhatsApp.',
- sTitle:'What we do',sSub:'Six services. Pick one and we fill it in on the booking form. Prices at the shop.',book:'Book this',
+ sTitle:'What we do',sSub:'Six services. Pick one and we fill it in on the booking form. Prices at the shop.',book:'Book this',pgPrev:'Previous page',pgNext:'Next page',
  inT:'Inside the shop',inP:'Classic chairs, lit mirrors and everything ready for your cut, in central Palma.',
  rateP:'What our clients give us on Google.',rateL:'Read the reviews',rateW:'Write a review',rateN2:'Had a cut with us? Your review helps other people find us.',fReview:'Review us on Google',
  bTitle:'Book your cut',bSub:'No calls. Choose a service, day and time, and send us the request on WhatsApp.',
@@ -455,7 +476,7 @@ de:{skip:'Zum Inhalt springen',dark:'Dunkler Modus',light:'Heller Modus',nServic
  ctaBook:'Buchen',call:'Anrufen',vTitle:'So findest du uns',vIn:'07012 Palma. Im Gebäude von HM Hotels, mitten im Zentrum.',vDir:'Route anzeigen',vWa:'Per WhatsApp schreiben',
  fHours:'Öffnungszeiten',fHoursV:'10:00 – 21:00',fPhone:'Telefon',fAcc:'Zugang',fAccV:'Rollstuhlgerechter Eingang',fRate:'Bewertung 4,9',
  hNote:'Öffnungszeiten laut Google. An Feiertagen können sie abweichen: Frag uns per WhatsApp.',
- sTitle:'Was wir machen',sSub:'Sechs Leistungen. Wähle eine aus und wir tragen sie ins Buchungsformular ein. Preise im Salon.',book:'Jetzt buchen',
+ sTitle:'Was wir machen',sSub:'Sechs Leistungen. Wähle eine aus und wir tragen sie ins Buchungsformular ein. Preise im Salon.',book:'Jetzt buchen',pgPrev:'Vorherige Seite',pgNext:'Nächste Seite',
  inT:'So sieht es bei uns aus',inP:'Klassische Stühle, beleuchtete Spiegel und alles bereit für deinen Schnitt, im Zentrum von Palma.',
  rateP:'So bewerten uns unsere Kunden bei Google.',rateL:'Bewertungen lesen',rateW:'Bewertung schreiben',rateN2:'Warst du schon bei uns? Deine Bewertung hilft anderen, uns zu finden.',fReview:'Bewerte uns bei Google',
  bTitle:'Buche deinen Termin',bSub:'Ohne Anruf. Wähle Leistung, Tag und Uhrzeit und schick uns die Anfrage per WhatsApp.',
@@ -473,7 +494,8 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lang='es',st={svc:0,day:null,time:null,barber:'any'};
 const BARBERS=['any','Nabil','Imad'];const bName=b=>b==='any'?T[lang].any:b;
-try{const l=localStorage.getItem('aa-lang');if(l in T)lang=l}catch(e){}
+let picked=null;try{const l=localStorage.getItem('aa-lang');if(l in T)picked=l}catch(e){}
+if(picked)lang=picked;else{const w=(navigator.languages||[navigator.language||'es']).map(x=>x.slice(0,2).toLowerCase()).map(x=>['ca','gl','eu'].includes(x)?'es':x);lang=w.find(x=>x in T)||'en'}
 const today=new Date();today.setHours(0,0,0,0);
 const dayList=[...Array(DAYS)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i);return d});
 function slotsFor(d){const out=[],now=new Date();for(let m=OPEN*60;m<=CLOSE*60-STEP;m+=STEP){const t=`${String(m/60|0).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;const dt=new Date(d);dt.setHours(m/60|0,m%60);out.push({t,past:dt<=now})}return out}
@@ -487,6 +509,7 @@ function render(){
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(e=>{const v=L[e.dataset.t];if(typeof v==='string')e.textContent=v});
   document.querySelectorAll('[data-t-alt]').forEach(e=>{e.alt=L[e.dataset.tAlt]});
+  document.querySelectorAll('[data-t-label]').forEach(e=>e.setAttribute('aria-label',L[e.dataset.tLabel]));
   paintMode();
   $('l-es').setAttribute('aria-pressed',lang==='es');$('l-en').setAttribute('aria-pressed',lang==='en');$('l-de').setAttribute('aria-pressed',lang==='de');
   $('track').innerHTML=L.svc.map(([n,d],i)=>`<article class="card"><button type="button" class="pic" data-i="${i}" aria-label="${esc(L.book)}: ${esc(n)}">${media(i)}<span class="go">${esc(L.book)}</span></button><div class="txt"><span class="n">${i+1} / 6</span><span class="grow"></span><h3>${esc(n)}</h3><p>${esc(d)}</p><button type="button" class="link" data-i="${i}">${esc(L.book)}</button></div></article>`).join('');
@@ -514,7 +537,7 @@ function renderSlots(){
 function fmtDay(i,g=lang){const d=dayList[i],L=T[g];return `${L.days[d.getDay()]}${g==='de'?',':''} ${d.toLocaleDateString({es:'es-ES',en:'en-GB',de:'de-DE'}[g],{day:'numeric',month:'long'})}`}
 function summary(){const L=T[lang],s=$('sum');if(st.day===null||!st.time){s.textContent=L.pick;s.className='sum';return}s.textContent=`${L.svc[$('service').value][0]} · ${fmtDay(st.day)} · ${st.time}${st.barber&&st.barber!=='any'?' · '+st.barber:''}`;s.className='sum ok'}
 function paintMode(){const d=document.documentElement.dataset.theme==='dark',m=$('mode');m.setAttribute('aria-pressed',d);m.setAttribute('aria-label',T[lang].dark);m.title=d?T[lang].light:T[lang].dark;
-  document.querySelector('meta[name=theme-color]').content=d?'#0d0d0e':'#ffffff'}
+  document.querySelector('meta[name=theme-color]').content=d?'#0d0d0e':'#ffffff';document.querySelector('meta[name=color-scheme]').content=d?'dark':'only light'}
 $('mode').addEventListener('click',()=>{const r=document.documentElement,d=r.dataset.theme!=='dark';if(d)r.dataset.theme='dark';else delete r.dataset.theme;try{localStorage.setItem('aa-theme',d?'dark':'light')}catch(e){}paintMode()});
 const setLang=l=>{lang=l;try{localStorage.setItem('aa-lang',l)}catch(e){}render()};
 $('l-es').addEventListener('click',()=>setLang('es'));$('l-en').addEventListener('click',()=>setLang('en'));$('l-de').addEventListener('click',()=>setLang('de'));
@@ -1324,8 +1347,8 @@ requestAnimationFrame(frame);
 document.querySelectorAll('[data-lm]').forEach(s=>{try{liquidMetal(s)}catch(e){s.classList.add('nogl')}});
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
 <script>
 (()=>{
 if(!window.gsap||!window.ScrollTrigger)return;
@@ -1333,7 +1356,7 @@ gsap.registerPlugin(ScrollTrigger);
 document.documentElement.classList.add('gs');
 const mm=gsap.matchMedia();
 
-mm.add({motion:'(prefers-reduced-motion: no-preference)',calm:'(prefers-reduced-motion: reduce)',wide:'(min-width: 861px)',tall:'(min-height: 560px)'},ctx=>{
+mm.add({motion:'(prefers-reduced-motion: no-preference)',calm:'(prefers-reduced-motion: reduce)',wide:'(min-width: 861px)',tall:'(min-height: 480px)'},ctx=>{
   const {motion,wide,tall}=ctx.conditions;
   const rv=gsap.utils.toArray('.rv');
   if(!motion){
@@ -1365,11 +1388,30 @@ mm.add({motion:'(prefers-reduced-motion: no-preference)',calm:'(prefers-reduced-
       slots.forEach(s=>{s.inert=+(s.dataset.l??s.dataset.r)!==open});
     };
     gsap.set(leaves,{rotationY:0});
-    const tl=gsap.timeline({defaults:{ease:'power1.inOut',duration:1},onUpdate:order,scrollTrigger:{trigger:sec,start:'top top',end:'+=380%',pin:true,scrub:.7,invalidateOnRefresh:true}});
-    tl.to({},{duration:.35});
-    leaves.forEach(l=>tl.to(l,{rotationY:-180}).to({},{duration:.45}));
+    // scroll, arrows and swipes only choose the page; the page then always turns all the way
+    const last=leaves.length,prev=document.getElementById('pgPrev'),next=document.getElementById('pgNext');let at=0;
+    const show=k=>{
+      if(k===at)return;const fwd=k>at,from=at;at=k;
+      leaves.forEach((l,j)=>{const to=j<k?-180:0;if(gsap.getProperty(l,'rotationY')===to&&!gsap.isTweening(l))return;
+        gsap.to(l,{rotationY:to,duration:.85,ease:'power2.inOut',overwrite:true,delay:Math.max(0,fwd?j-from:from-1-j)*.09,onUpdate:order,onComplete:order})});
+      prev.disabled=k===0;next.disabled=k===last;
+    };
+    const pin=ScrollTrigger.create({trigger:sec,start:'top top',end:'+=240%',pin:true,invalidateOnRefresh:true,onUpdate:s=>show(Math.round(s.progress*last)),onRefresh:s=>show(Math.round(s.progress*last))});
+    const go=d=>{const k=Math.min(last,Math.max(0,at+d));if(k!==at)scrollTo({top:Math.round(pin.start+(pin.end-pin.start)*k/last),behavior:'instant'})};
+    const book=document.getElementById('book'),ac=new AbortController(),o={signal:ac.signal};
+    prev.disabled=true;next.disabled=false;
+    prev.addEventListener('click',()=>go(-1),o);next.addEventListener('click',()=>go(1),o);
+    addEventListener('keydown',e=>{if(!pin.isActive||e.target.closest?.('input,select,textarea'))return;if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)},o);
+    // swipe: drag with mouse or finger, or two fingers sideways on a touchpad
+    let x0=null,y0=0,swiped=false,wait=0;
+    book.addEventListener('dragstart',e=>e.preventDefault(),o);
+    book.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;swiped=false},o);
+    addEventListener('pointerup',e=>{if(x0===null)return;const dx=e.clientX-x0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(e.clientY-y0)){swiped=true;go(dx<0?1:-1)}x0=null},o);
+    addEventListener('pointercancel',()=>{x0=null},o);
+    book.addEventListener('click',e=>{if(swiped){swiped=false;e.preventDefault();e.stopPropagation()}},{capture:true,signal:ac.signal});
+    book.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;e.preventDefault();const n=performance.now();if(n-wait>260&&Math.abs(e.deltaX)>4)go(e.deltaX>0?1:-1);wait=n},{passive:false,signal:ac.signal});
     order();
-    unbook=()=>{sec.classList.remove('is-book')};
+    unbook=()=>{ac.abort();gsap.killTweensOf(leaves);sec.classList.remove('is-book')};
   }else{
     // services: cards fade in as they are reached, normal downward scroll
     gsap.utils.toArray('#track .card').forEach((c,i)=>gsap.fromTo(c,{opacity:0,y:40},{opacity:1,y:0,duration:.8,delay:wide?(i%3)*.1:0,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 85%',once:true}}));
